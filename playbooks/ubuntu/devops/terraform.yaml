@@ -1,0 +1,24 @@
+---
+#
+# This playbook installs Terraform.
+#
+- name: Install Terraform
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  vars:
+    arch_suffix: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}"
+
+  tasks:
+    - name: Install Terraform
+      include_tasks: ../_tasks/apt-repo.yaml
+      vars:
+        app_name: "Terraform"
+        app_binary: "/usr/bin/terraform"
+        gpg_key_url: "https://apt.releases.hashicorp.com/gpg"
+        gpg_keyring_path: "/etc/apt/keyrings/hashicorp.gpg"
+        apt_repo: "deb [arch={{ arch_suffix }} signed-by=/etc/apt/keyrings/hashicorp.gpg] https://apt.releases.hashicorp.com {{ ansible_distribution_release | default('noble') }} main"
+        repo_filename: "hashicorp"
+        package_name: "terraform"
+      tags: terraform

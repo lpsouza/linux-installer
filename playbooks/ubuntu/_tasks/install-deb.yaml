@@ -1,0 +1,29 @@
+---
+#
+# Reusable tasks to download and install a .deb package.
+#
+- name: "Check if {{ app_name }} is already installed"
+  stat:
+    path: "{{ app_binary }}"
+  register: app_installed
+  become: no
+
+- name: "Download {{ app_name }} .deb package"
+  get_url:
+    url: "{{ deb_url }}"
+    dest: "{{ deb_dest }}"
+    mode: '0644'
+  become: no
+  when: not app_installed.stat.exists
+
+- name: "Install {{ app_name }} .deb package"
+  apt:
+    deb: "{{ deb_dest }}"
+    state: present
+  when: not app_installed.stat.exists
+
+- name: "Clean up {{ app_name }} .deb package"
+  file:
+    path: "{{ deb_dest }}"
+    state: absent
+  when: not app_installed.stat.exists

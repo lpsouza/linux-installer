@@ -1,0 +1,23 @@
+---
+#
+# This playbook installs and sets Z Shell (zsh) as default shell.
+#
+- name: Install and configure Zsh
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install and set Z Shell (zsh) as default shell
+      block:
+        - name: Install zsh
+          apt:
+            name: zsh
+            state: present
+            update_cache: yes
+
+        - name: Set zsh as default shell
+          user:
+            name: "{{ ansible_user }}"
+            shell: /bin/zsh
+      tags: zsh

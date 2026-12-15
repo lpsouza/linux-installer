@@ -1,0 +1,41 @@
+---
+#
+# This playbook installs eksctl.
+#
+- name: Install eksctl
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  vars:
+    arch_suffix: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}"
+
+  tasks:
+    - name: Install eksctl
+      block:
+        - name: Check if eksctl is already installed
+          stat:
+            path: "/usr/local/bin/eksctl"
+          register: eksctl_installed
+          become: no
+
+        - name: Download eksctl archive
+          get_url:
+            url: "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_Linux_{{ arch_suffix }}.tar.gz"
+            dest: "/tmp/eksctl_Linux_{{ arch_suffix }}.tar.gz"
+            mode: '0644'
+          when: not eksctl_installed.stat.exists
+
+        - name: Extract eksctl binary
+          unarchive:
+            src: "/tmp/eksctl_Linux_{{ arch_suffix }}.tar.gz"
+            dest: "/usr/local/bin"
+            remote_src: yes
+          when: not eksctl_installed.stat.exists
+
+        - name: Clean up eksctl archive
+          file:
+            path: "/tmp/eksctl_Linux_{{ arch_suffix }}.tar.gz"
+            state: absent
+          when: not eksctl_installed.stat.exists
+      tags: eksctl

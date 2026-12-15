@@ -1,0 +1,36 @@
+---
+name: Ansible Lint and Syntax Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Ansible and ansible-lint
+        run: |
+          python -m pip install --upgrade pip
+          pip install ansible ansible-lint
+
+      - name: Create temporary inventory for syntax check
+        run: cp inventory.example inventory
+
+      - name: Run ansible-playbook syntax-check
+        run: |
+          find playbooks -name "*.yaml" ! -path "*/_tasks/*" -print0 | xargs -0 -n1 ansible-playbook --syntax-check
+
+      - name: Run ansible-lint
+        run: ansible-lint playbooks/

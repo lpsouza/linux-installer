@@ -1,0 +1,55 @@
+---
+#
+# Reusable tasks to configure an APT repository with a GPG keyring and install a package.
+#
+- name: "Check if {{ app_name }} is already installed"
+  stat:
+    path: "{{ app_binary }}"
+  register: app_installed
+  become: no
+
+- name: "Ensure keyring directory exists for {{ app_name }}"
+  file:
+    path: "{{ gpg_keyring_path | dirname }}"
+    state: directory
+    mode: '0755'
+  when: not app_installed.stat.exists
+
+- name: "Download {{ app_name }} GPG key"
+  get_url:
+    url: "{{ gpg_key_url }}"
+    dest: "/tmp/{{ repo_filename }}.gpg.key"
+    mode: '0644'
+  when: not app_installed.stat.exists
+
+- name: "Dearmor {{ app_name }} GPG key"
+  command: "gpg --batch --yes --dearmor --output {{ gpg_keyring_path }} /tmp/{{ repo_filename }}.gpg.key"
+  changed_when: false
+  when: not app_installed.stat.exists
+
+- name: "Set permissions on {{ app_name }} keyring"
+  file:
+    path: "{{ gpg_keyring_path }}"
+    mode: '0644'
+  when: not app_installed.stat.exists
+
+- name: "Clean up temporary {{ app_name }} GPG key"
+  file:
+    path: "/tmp/{{ repo_filename }}.gpg.key"
+    state: absent
+  when: not app_installed.stat.exists
+
+- name: "Add {{ app_name }} APT repository"
+  apt_repository:
+    repo: "{{ apt_repo }}"
+    state: present
+    filename: "{{ repo_filename }}"
+    update_cache: true
+  when: not app_installed.stat.exists
+
+- name: "Install {{ app_name }} package"
+  apt:
+    name: "{{ package_name }}"
+    state: present
+    update_cache: true
+  when: not app_installed.stat.exists

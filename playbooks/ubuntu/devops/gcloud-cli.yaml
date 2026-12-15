@@ -1,0 +1,21 @@
+---
+#
+# This playbook installs Google Cloud CLI.
+#
+- name: Install Google Cloud CLI
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install Google Cloud CLI
+      include_tasks: ../_tasks/apt-repo.yaml
+      vars:
+        app_name: "Google Cloud CLI"
+        app_binary: "/usr/bin/gcloud"
+        gpg_key_url: "https://packages.cloud.google.com/apt/doc/apt-key.gpg"
+        gpg_keyring_path: "/etc/apt/keyrings/cloud.google.gpg"
+        apt_repo: "deb [signed-by=/etc/apt/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main"
+        repo_filename: "google-cloud-sdk"
+        package_name: "google-cloud-cli"
+      tags: gcloud_cli

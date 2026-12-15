@@ -70,6 +70,9 @@ ansible-playbook playbooks/ubuntu/desktop/all.yaml --tags "vscode,obsidian"
 
 # Install all desktop applications
 ansible-playbook playbooks/ubuntu/desktop/all.yaml
+
+# Full workstation setup (initial, shell, cli, devops, desktop)
+ansible-playbook playbooks/ubuntu/site.yaml
 ```
 
 ---
@@ -143,31 +146,33 @@ This playbook installs and configures the initial setup for any Ubuntu machine. 
 
 ### DevOps Tools
 
-**Playbook:** `playbooks/ubuntu/devops-tools.yaml`
+**Playbooks:** `playbooks/ubuntu/devops/`
 
 | Application / Tool | Tag | Architecture | Description | Command |
 | :--- | :--- | :--- | :--- | :--- |
-| Terraform | `terraform` | `amd64 / arm64` | HashiCorp Infrastructure as Code CLI | `ansible-playbook playbooks/ubuntu/devops-tools.yaml --tags terraform` |
-| AWS CLI | `aws_cli` | `amd64 / arm64` | Official Amazon Web Services CLI v2 | `ansible-playbook playbooks/ubuntu/devops-tools.yaml --tags aws_cli` |
-| Azure CLI | `azure_cli` | `amd64 / arm64` | Official Microsoft Azure CLI (`az`) | `ansible-playbook playbooks/ubuntu/devops-tools.yaml --tags azure_cli` |
-| Google Cloud CLI | `gcloud_cli` | `amd64 / arm64` | Official Google Cloud SDK & CLI (`gcloud`) | `ansible-playbook playbooks/ubuntu/devops-tools.yaml --tags gcloud_cli` |
-| eksctl | `eksctl` | `amd64 / arm64` | Official CLI for Amazon EKS | `ansible-playbook playbooks/ubuntu/devops-tools.yaml --tags eksctl` |
+| Ansible | `ansible` | `amd64 / arm64` | Automation engine with `ansible-lint`, `sshpass`, `boto3`, and `amazon.aws` collection | `ansible-playbook playbooks/ubuntu/devops/ansible.yaml` |
+| Terraform | `terraform` | `amd64 / arm64` | HashiCorp Infrastructure as Code CLI | `ansible-playbook playbooks/ubuntu/devops/terraform.yaml` |
+| AWS CLI | `aws_cli` | `amd64 / arm64` | Official Amazon Web Services CLI v2 and SSM Session Manager plugin | `ansible-playbook playbooks/ubuntu/devops/aws-cli.yaml` |
+| Azure CLI | `azure_cli` | `amd64 / arm64` | Official Microsoft Azure CLI (`az`) | `ansible-playbook playbooks/ubuntu/devops/azure-cli.yaml` |
+| Google Cloud CLI | `gcloud_cli` | `amd64 / arm64` | Official Google Cloud SDK & CLI (`gcloud`) | `ansible-playbook playbooks/ubuntu/devops/gcloud-cli.yaml` |
+| eksctl | `eksctl` | `amd64 / arm64` | Official CLI for Amazon EKS | `ansible-playbook playbooks/ubuntu/devops/eksctl.yaml` |
+| Infracost | `infracost` | `amd64 / arm64` | Cloud cost estimates for Terraform | `ansible-playbook playbooks/ubuntu/devops/infracost.yaml` |
 
-**Install all:** `ansible-playbook playbooks/ubuntu/devops-tools.yaml`
+**Install all:** `ansible-playbook playbooks/ubuntu/devops/all.yaml`
 
 ---
 
 ### Shell Customizations
 
-**Playbook:** `playbooks/ubuntu/shell.yaml`
+**Playbooks:** `playbooks/ubuntu/shell/`
 
 | Application / Tool | Tag | Architecture | Description | Command |
 | :--- | :--- | :--- | :--- | :--- |
-| Z Shell (zsh) | `zsh` | `amd64 / arm64` | Zsh package configured as default user shell | `ansible-playbook playbooks/ubuntu/shell.yaml --tags zsh` |
-| Oh-My-Zsh | `ohmyzsh` | `amd64 / arm64` | Oh-My-Zsh framework with autosuggestions and syntax highlighting | `ansible-playbook playbooks/ubuntu/shell.yaml --tags ohmyzsh` |
-| Starship prompt | `starship` | `amd64 / arm64` | Fast, customizable cross-shell prompt | `ansible-playbook playbooks/ubuntu/shell.yaml --tags starship` |
+| Z Shell (zsh) | `zsh` | `amd64 / arm64` | Zsh package configured as default user shell | `ansible-playbook playbooks/ubuntu/shell/zsh.yaml` |
+| Oh-My-Zsh | `ohmyzsh` | `amd64 / arm64` | Oh-My-Zsh framework with autosuggestions and syntax highlighting | `ansible-playbook playbooks/ubuntu/shell/oh-my-zsh.yaml` |
+| Starship prompt | `starship` | `amd64 / arm64` | Fast, customizable cross-shell prompt | `ansible-playbook playbooks/ubuntu/shell/starship.yaml` |
 
-**Install all:** `ansible-playbook playbooks/ubuntu/shell.yaml`
+**Install all:** `ansible-playbook playbooks/ubuntu/shell/all.yaml`
 
 ---
 

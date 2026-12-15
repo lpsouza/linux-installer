@@ -9,25 +9,11 @@
 
   tasks:
     - name: Install Google Chrome
-      block:
-        - name: Check if Google Chrome is already installed
-          stat:
-            path: "/usr/bin/google-chrome"
-          register: google_chrome_installed
-          become: no
-
-        - name: Download Google Chrome
-          get_url:
-            url: "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb"
-            dest: "/tmp/google-chrome-stable_current_amd64.deb"
-            mode: '0644'
-          become: no
-          when: not google_chrome_installed.stat.exists
-
-        - name: Install Google Chrome
-          apt:
-            deb: "/tmp/google-chrome-stable_current_amd64.deb"
-            state: present
-          when: not google_chrome_installed.stat.exists
+      include_tasks: ../_tasks/install-deb.yaml
+      vars:
+        app_name: "Google Chrome"
+        app_binary: "/usr/bin/google-chrome"
+        deb_url: "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb"
+        deb_dest: "/tmp/google-chrome-stable_current_amd64.deb"
       when: ansible_architecture == 'x86_64'
       tags: google_chrome

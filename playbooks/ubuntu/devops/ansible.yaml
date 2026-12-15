@@ -1,0 +1,29 @@
+---
+#
+# This playbook installs Ansible and AWS/lint dependencies.
+#
+- name: Install Ansible
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install Ansible and dependencies
+      block:
+        - name: Install Ansible packages
+          apt:
+            name:
+              - ansible
+              - ansible-lint
+              - sshpass
+              - python3-boto3
+              - python3-botocore
+              - python3-yaml
+            state: present
+            update_cache: yes
+
+        - name: Install amazon.aws Ansible collection
+          command: ansible-galaxy collection install amazon.aws -p /usr/share/ansible/collections
+          args:
+            creates: /usr/share/ansible/collections/ansible_collections/amazon/aws
+      tags: ansible

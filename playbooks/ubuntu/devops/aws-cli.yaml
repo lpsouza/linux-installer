@@ -1,0 +1,57 @@
+---
+#
+# This playbook installs AWS CLI v2 and the Session Manager plugin.
+#
+- name: Install AWS CLI v2
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  vars:
+    arch_ssm: "{{ 'ubuntu_arm64' if ansible_architecture == 'aarch64' else 'ubuntu_64bit' }}"
+
+  tasks:
+    - name: Install AWS CLI v2
+      block:
+        - name: Check if AWS CLI is already installed
+          stat:
+            path: "/usr/local/bin/aws"
+          register: aws_cli_installed
+          become: no
+
+        - name: Download AWS CLI v2 archive
+          get_url:
+            url: "https://awscli.amazonaws.com/awscli-exe-linux-{{ ansible_architecture }}.zip"
+            dest: "/tmp/awscliv2.zip"
+            mode: '0644'
+          when: not aws_cli_installed.stat.exists
+
+        - name: Extract AWS CLI v2 archive
+          unarchive:
+            src: "/tmp/awscliv2.zip"
+            dest: "/tmp"
+            remote_src: yes
+          when: not aws_cli_installed.stat.exists
+
+        - name: Run AWS CLI v2 installer
+          command: /tmp/aws/install
+          when: not aws_cli_installed.stat.exists
+
+        - name: Clean up AWS CLI v2 temporary files
+          file:
+            path: "{{ item }}"
+            state: absent
+          loop:
+            - /tmp/awscliv2.zip
+            - /tmp/aws
+          when: not aws_cli_installed.stat.exists
+      tags: aws_cli
+
+    - name: Install AWS Session Manager Plugin
+      include_tasks: ../_tasks/install-deb.yaml
+      vars:
+        app_name: "AWS Session Manager Plugin"
+        app_binary: "/usr/local/bin/session-manager-plugin"
+        deb_url: "https://s3.amazonaws.com/session-manager-downloads/plugin/latest/{{ arch_ssm }}/session-manager-plugin.deb"
+        deb_dest: "/tmp/session-manager-plugin.deb"
+      tags: aws_cli, ssm_plugin

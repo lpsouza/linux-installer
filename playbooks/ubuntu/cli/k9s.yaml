@@ -12,29 +12,10 @@
 
   tasks:
     - name: Install K9s
-      block:
-        - name: Check if K9s is already installed
-          stat:
-            path: "/usr/bin/k9s"
-          register: k9s_installed
-          become: no
-
-        - name: Download K9s deb package
-          get_url:
-            url: "https://github.com/derailed/k9s/releases/latest/download/k9s_linux_{{ arch_suffix }}.deb"
-            dest: "/tmp/k9s_linux_{{ arch_suffix }}.deb"
-            mode: '0644'
-          when: not k9s_installed.stat.exists
-
-        - name: Install K9s package
-          apt:
-            deb: "/tmp/k9s_linux_{{ arch_suffix }}.deb"
-            state: present
-          when: not k9s_installed.stat.exists
-
-        - name: Clean up K9s deb package
-          file:
-            path: "/tmp/k9s_linux_{{ arch_suffix }}.deb"
-            state: absent
-          when: not k9s_installed.stat.exists
+      include_tasks: ../_tasks/install-deb.yaml
+      vars:
+        app_name: "K9s"
+        app_binary: "/usr/bin/k9s"
+        deb_url: "https://github.com/derailed/k9s/releases/latest/download/k9s_linux_{{ arch_suffix }}.deb"
+        deb_dest: "/tmp/k9s_linux_{{ arch_suffix }}.deb"
       tags: k9s

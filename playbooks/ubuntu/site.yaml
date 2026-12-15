@@ -1,0 +1,18 @@
+---
+#
+# Global orchestrator playbook for full Ubuntu workstation setup.
+#
+- import_playbook: initial.yaml
+  tags: initial
+
+- import_playbook: shell/all.yaml
+  tags: shell
+
+- import_playbook: cli/all.yaml
+  tags: cli
+
+- import_playbook: devops/all.yaml
+  tags: devops
+
+- import_playbook: desktop/all.yaml
+  tags: desktop

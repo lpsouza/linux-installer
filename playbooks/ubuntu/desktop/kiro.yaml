@@ -9,24 +9,10 @@
 
   tasks:
     - name: Install Kiro IDE
-      block:
-        - name: Check if Kiro IDE is already installed
-          stat:
-            path: "/usr/bin/kiro"
-          register: kiro_installed
-          become: no
-
-        - name: Download Kiro IDE
-          get_url:
-            url: "https://cli.kiro.dev/download/linux/debian/latest"
-            dest: "/tmp/kiro.deb"
-            mode: '0644'
-          become: no
-          when: not kiro_installed.stat.exists
-
-        - name: Install Kiro IDE
-          apt:
-            deb: "/tmp/kiro.deb"
-            state: present
-          when: not kiro_installed.stat.exists
+      include_tasks: ../_tasks/install-deb.yaml
+      vars:
+        app_name: "Kiro IDE"
+        app_binary: "/usr/bin/kiro"
+        deb_url: "https://cli.kiro.dev/download/linux/debian/latest"
+        deb_dest: "/tmp/kiro.deb"
       tags: kiro

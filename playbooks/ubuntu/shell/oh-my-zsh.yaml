@@ -1,26 +1,15 @@
 ---
 #
-# This playbook installs and configures shell customizations for Ubuntu.
+# This playbook installs and configures Oh-My-Zsh (requires Zsh).
 #
-- name: Install and configure shell customizations
+- import_playbook: zsh.yaml
+
+- name: Install and configure Oh-My-Zsh
   hosts: linux
   gather_facts: yes
   become: yes
+
   tasks:
-    - name: Install and set Z Shell (zsh) as default shell
-      block:
-        - name: Install zsh
-          apt:
-            name: zsh
-            state: present
-            update_cache: yes
-
-        - name: Set zsh as default shell
-          user:
-            name: "{{ ansible_user }}"
-            shell: /bin/zsh
-      tags: zsh
-
     - name: Install and configure Oh-My-Zsh
       block:
         - name: Check if Oh-My-Zsh is installed
@@ -64,18 +53,3 @@
               when: not zsh_syntax_highlighting_installed.stat.exists
               become: no
       tags: ohmyzsh
-
-    - name: Install and configure Starship prompt
-      block:
-        - name: Check if Starship prompt is installed
-          stat:
-            path: "/usr/local/bin/starship"
-          register: starship_installed
-          become: no
-
-        - name: Install Starship prompt
-          shell: sh -c "$(curl -fsSL https://starship.rs/install.sh) "  -- -y
-          args:
-            executable: /bin/zsh
-          when: not starship_installed.stat.exists
-      tags: starship

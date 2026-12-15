@@ -1,0 +1,35 @@
+---
+#
+# This playbook installs Infracost CLI.
+#
+- name: Install Infracost
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install Infracost CLI
+      block:
+        - name: Check if Infracost is already installed
+          stat:
+            path: "/usr/local/bin/infracost"
+          register: infracost_installed
+          become: no
+
+        - name: Download Infracost installer script
+          get_url:
+            url: "https://raw.githubusercontent.com/infracost/infracost/master/scripts/install.sh"
+            dest: "/tmp/infracost-install.sh"
+            mode: '0755'
+          when: not infracost_installed.stat.exists
+
+        - name: Run Infracost installer script
+          command: bash /tmp/infracost-install.sh
+          when: not infracost_installed.stat.exists
+
+        - name: Clean up Infracost installer script
+          file:
+            path: "/tmp/infracost-install.sh"
+            state: absent
+          when: not infracost_installed.stat.exists
+      tags: infracost

@@ -1,0 +1,11 @@
+---
+#
+# This playbook installs all DevOps tools.
+#
+- import_playbook: ansible.yaml
+- import_playbook: terraform.yaml
+- import_playbook: aws-cli.yaml
+- import_playbook: azure-cli.yaml
+- import_playbook: gcloud-cli.yaml
+- import_playbook: eksctl.yaml
+- import_playbook: infracost.yaml

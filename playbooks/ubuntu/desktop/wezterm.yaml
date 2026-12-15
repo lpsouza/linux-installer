@@ -9,41 +9,13 @@
 
   tasks:
     - name: Install WezTerm
-      block:
-        - name: Check if WezTerm is already installed
-          stat:
-            path: "/usr/bin/wezterm"
-          register: wezterm_installed
-          become: no
-
-        - name: Download WezTerm GPG key
-          get_url:
-            url: https://apt.fury.io/wez/gpg.key
-            dest: /tmp/wezterm-fury.gpg.key
-            mode: '0644'
-          when: not wezterm_installed.stat.exists
-
-        - name: Add WezTerm GPG key to keyring
-          command: gpg --batch --yes --dearmor --output /usr/share/keyrings/wezterm-fury.gpg /tmp/wezterm-fury.gpg.key
-          when: not wezterm_installed.stat.exists
-
-        - name: Set correct permissions on WezTerm keyring
-          file:
-            path: /usr/share/keyrings/wezterm-fury.gpg
-            mode: '0644'
-          when: not wezterm_installed.stat.exists
-
-        - name: Add WezTerm repository
-          apt_repository:
-            repo: "deb [signed-by=/usr/share/keyrings/wezterm-fury.gpg] https://apt.fury.io/wez/ * *"
-            state: present
-            filename: wezterm
-            update_cache: true
-          when: not wezterm_installed.stat.exists
-
-        - name: Install WezTerm
-          apt:
-            name: wezterm
-            state: present
-          when: not wezterm_installed.stat.exists
+      include_tasks: ../_tasks/apt-repo.yaml
+      vars:
+        app_name: "WezTerm"
+        app_binary: "/usr/bin/wezterm"
+        gpg_key_url: "https://apt.fury.io/wez/gpg.key"
+        gpg_keyring_path: "/usr/share/keyrings/wezterm-fury.gpg"
+        apt_repo: "deb [signed-by=/usr/share/keyrings/wezterm-fury.gpg] https://apt.fury.io/wez/ * *"
+        repo_filename: "wezterm"
+        package_name: "wezterm"
       tags: wezterm

@@ -1,0 +1,24 @@
+---
+#
+# This playbook installs and configures Starship prompt.
+#
+- name: Install Starship prompt
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install and configure Starship prompt
+      block:
+        - name: Check if Starship prompt is installed
+          stat:
+            path: "/usr/local/bin/starship"
+          register: starship_installed
+          become: no
+
+        - name: Install Starship prompt
+          shell: sh -c "$(curl -fsSL https://starship.rs/install.sh) "  -- -y
+          args:
+            executable: /bin/zsh
+          when: not starship_installed.stat.exists
+      tags: starship
