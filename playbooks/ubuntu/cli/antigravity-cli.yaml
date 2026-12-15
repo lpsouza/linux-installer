@@ -1,0 +1,26 @@
+---
+#
+# This playbook installs Antigravity CLI.
+#
+- name: Install Antigravity CLI
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install Antigravity CLI
+      block:
+        - name: Check if Antigravity CLI is already installed
+          stat:
+            path: "~/.local/bin/agy"
+          register: antigravity_cli_installed
+          become: no
+
+        - name: Install Antigravity CLI
+          shell: |
+            curl -fsSL https://antigravity.google/cli/install.sh | bash
+          args:
+            executable: /bin/bash
+          when: not antigravity_cli_installed.stat.exists
+          become: no
+      tags: antigravity_cli

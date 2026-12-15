@@ -1,0 +1,25 @@
+---
+#
+# This playbook installs Remmina.
+#
+- name: Install Remmina
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install remmina
+      block:
+        - name: Check if Remmina is already installed
+          stat:
+            path: "/usr/bin/remmina"
+          register: remmina_installed
+          become: no
+
+        - name: Install Remmina
+          apt:
+            name: remmina
+            state: present
+            update_cache: true
+          when: not remmina_installed.stat.exists
+      tags: remmina

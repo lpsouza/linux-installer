@@ -1,0 +1,59 @@
+---
+#
+# This playbook installs Insync.
+#
+- name: Install Insync
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install Insync
+      block:
+        - name: Check if Insync is already installed
+          stat:
+            path: "/usr/bin/insync"
+          register: insync_installed
+          become: no
+
+        - name: Ensure /etc/apt/keyrings directory exists
+          file:
+            path: /etc/apt/keyrings
+            state: directory
+            mode: '0755'
+          when: not insync_installed.stat.exists
+
+        - name: Download Insync key
+          get_url:
+            url: https://d2t3ff60b2tol4.cloudfront.net/repomd.xml.key
+            dest: /tmp/insync.key
+            mode: '0644'
+          when: not insync_installed.stat.exists
+
+        - name: Dearmor Insync key
+          command: gpg --batch --yes --dearmor --output /etc/apt/keyrings/insync.gpg /tmp/insync.key
+          changed_when: false
+          when: not insync_installed.stat.exists
+
+        - name: Clean up temporary Insync key
+          file:
+            path: /tmp/insync.key
+            state: absent
+          when: not insync_installed.stat.exists
+
+        - name: Add Insync repository
+          apt_repository:
+            repo: "deb [signed-by=/etc/apt/keyrings/insync.gpg] http://apt.insync.io/ubuntu {{ ansible_distribution_release | default('noble') }} non-free contrib"
+            state: present
+            filename: insync
+            update_cache: true
+          when: not insync_installed.stat.exists
+
+        - name: Install Insync
+          apt:
+            name: insync
+            state: present
+            update_cache: true
+          when: not insync_installed.stat.exists
+      when: ansible_architecture == 'x86_64'
+      tags: insync

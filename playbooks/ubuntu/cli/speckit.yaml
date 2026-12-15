@@ -1,0 +1,23 @@
+---
+#
+# This playbook installs GitHub Spec-Kit (requires uv).
+#
+- import_playbook: uv.yaml
+
+- name: Install GitHub Spec-Kit
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install GitHub Spec-Kit
+      block:
+        - name: Install specify-cli using uv tool
+          shell: |
+            export PATH="$HOME/.local/bin:$PATH"
+            uv tool install specify-cli --from git+https://github.com/github/spec-kit.git
+          args:
+            executable: /bin/bash
+            creates: "~/.local/bin/specify"
+          become: no
+      tags: speckit

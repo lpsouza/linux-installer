@@ -1,0 +1,36 @@
+---
+#
+# This playbook installs uv (Python package installer).
+#
+- name: Install uv
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install uv (Python package installer)
+      block:
+        - name: Install required system packages for uv
+          apt:
+            name:
+              - curl
+              - python3-pip
+              - python3-venv
+            state: present
+            update_cache: yes
+
+        - name: Download uv installer script
+          get_url:
+            url: https://astral.sh/uv/install.sh
+            dest: /tmp/uv-install.sh
+            mode: '0755'
+          become: no
+
+        - name: Install uv
+          shell: |
+            /tmp/uv-install.sh
+          args:
+            creates: "~/.local/bin/uv"
+            executable: /bin/bash
+          become: no
+      tags: uv, speckit

@@ -1,0 +1,18 @@
+---
+#
+# This playbook installs all desktop applications.
+#
+- import_playbook: cascadia-nerdfonts.yaml
+- import_playbook: google-chrome.yaml
+- import_playbook: vscode.yaml
+- import_playbook: kiro.yaml
+- import_playbook: kiro-crew.yaml
+- import_playbook: obsidian.yaml
+- import_playbook: insync.yaml
+- import_playbook: onepassword.yaml
+- import_playbook: lnxlink.yaml
+- import_playbook: wezterm.yaml
+- import_playbook: todoist.yaml
+- import_playbook: remmina.yaml
+- import_playbook: flameshot.yaml
+- import_playbook: antigravity.yaml

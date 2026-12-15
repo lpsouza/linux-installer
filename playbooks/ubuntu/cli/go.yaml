@@ -1,0 +1,55 @@
+---
+#
+# This playbook installs Go.
+#
+- name: Install Go
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  vars:
+    arch_suffix: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}"
+
+  tasks:
+    - name: Install Go
+      block:
+        - name: Check installed Go version
+          command: /usr/local/go/bin/go version
+          register: go_installed_version
+          failed_when: false
+          changed_when: false
+
+        - name: Download Go archive
+          get_url:
+            url: "https://go.dev/dl/go{{ go_version }}.linux-{{ arch_suffix }}.tar.gz"
+            dest: "/tmp/go{{ go_version }}.linux-{{ arch_suffix }}.tar.gz"
+            mode: '0644'
+          when: go_installed_version.rc != 0 or ('go' ~ go_version ~ ' ') not in go_installed_version.stdout
+
+        - name: Remove previous Go installation before upgrade
+          file:
+            path: /usr/local/go
+            state: absent
+          when: go_installed_version.rc == 0 and ('go' ~ go_version ~ ' ') not in go_installed_version.stdout
+
+        - name: Extract Go archive
+          unarchive:
+            src: "/tmp/go{{ go_version }}.linux-{{ arch_suffix }}.tar.gz"
+            dest: /usr/local
+            remote_src: yes
+          when: go_installed_version.rc != 0 or ('go' ~ go_version ~ ' ') not in go_installed_version.stdout
+
+        - name: Add Go to system PATH
+          copy:
+            dest: /etc/profile.d/go.sh
+            content: "export PATH=$PATH:/usr/local/go/bin"
+            mode: '0644'
+
+        - name: Clean up Go archive
+          file:
+            path: "/tmp/go{{ go_version }}.linux-{{ arch_suffix }}.tar.gz"
+            state: absent
+          when: go_installed_version.rc != 0 or ('go' ~ go_version ~ ' ') not in go_installed_version.stdout
+      vars:
+        go_version: "1.24.0"
+      tags: go

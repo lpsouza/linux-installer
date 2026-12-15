@@ -1,0 +1,33 @@
+---
+#
+# This playbook installs Google Chrome.
+#
+- name: Install Google Chrome
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install Google Chrome
+      block:
+        - name: Check if Google Chrome is already installed
+          stat:
+            path: "/usr/bin/google-chrome"
+          register: google_chrome_installed
+          become: no
+
+        - name: Download Google Chrome
+          get_url:
+            url: "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb"
+            dest: "/tmp/google-chrome-stable_current_amd64.deb"
+            mode: '0644'
+          become: no
+          when: not google_chrome_installed.stat.exists
+
+        - name: Install Google Chrome
+          apt:
+            deb: "/tmp/google-chrome-stable_current_amd64.deb"
+            state: present
+          when: not google_chrome_installed.stat.exists
+      when: ansible_architecture == 'x86_64'
+      tags: google_chrome

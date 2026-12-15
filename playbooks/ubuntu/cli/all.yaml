@@ -1,0 +1,19 @@
+---
+#
+# This playbook installs all CLI applications.
+#
+- import_playbook: github-cli.yaml
+- import_playbook: copilot-cli.yaml
+- import_playbook: nvm.yaml
+- import_playbook: kiro-cli.yaml
+- import_playbook: kiro-crew-cli.yaml
+- import_playbook: opencode-cli.yaml
+- import_playbook: uv.yaml
+- import_playbook: speckit.yaml
+- import_playbook: devcontainer-cli.yaml
+- import_playbook: onepassword-cli.yaml
+- import_playbook: antigravity-cli.yaml
+- import_playbook: antigravity-remote.yaml
+- import_playbook: go.yaml
+- import_playbook: k9s.yaml
+- import_playbook: glow.yaml

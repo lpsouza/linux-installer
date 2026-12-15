@@ -1,0 +1,32 @@
+---
+#
+# This playbook installs LNXlink.
+#
+- name: Install LNXlink
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install LNXlink
+      block:
+        - name: Check if LNXlink is already installed
+          stat:
+            path: "~/.local/bin/lnxlink"
+          register: lnxlink_check
+          become: no
+
+        - name: Download LNXlink
+          get_url:
+            url: "https://raw.githubusercontent.com/bkbilly/lnxlink/master/install.sh"
+            dest: "/tmp/install_lnxlink.sh"
+            mode: '0755'
+          when: not lnxlink_check.stat.exists
+
+        - name: Install LNXlink
+          command: "bash /tmp/install_lnxlink.sh"
+          args:
+            chdir: "/tmp"
+          when: not lnxlink_check.stat.exists
+          become: no
+      tags: lnxlink

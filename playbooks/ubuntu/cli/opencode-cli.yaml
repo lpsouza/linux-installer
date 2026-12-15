@@ -1,0 +1,36 @@
+---
+#
+# This playbook installs OpenCode CLI (requires NVM).
+#
+- import_playbook: nvm.yaml
+
+- name: Install OpenCode CLI
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install OpenCode CLI
+      block:
+        - name: Check if OpenCode CLI is already installed
+          shell: |
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+            npm list -g opencode-ai
+          args:
+            executable: /bin/bash
+          register: opencode_cli_check
+          failed_when: false
+          changed_when: false
+          become: no
+
+        - name: Install OpenCode CLI
+          shell: |
+            export NVM_DIR="$HOME/.nvm"
+            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
+            npm install -g opencode-ai@latest
+          args:
+            executable: /bin/bash
+          when: opencode_cli_check.rc != 0
+          become: no
+      tags: opencode_cli

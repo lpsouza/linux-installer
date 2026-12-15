@@ -1,0 +1,26 @@
+---
+#
+# This playbook installs GitHub Copilot CLI.
+#
+- name: Install GitHub Copilot CLI
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install GitHub Copilot CLI
+      block:
+        - name: Check if GitHub Copilot CLI is already installed
+          stat:
+            path: "~/.local/bin/copilot"
+          register: copilot_cli_installed
+          become: no
+
+        - name: Install GitHub Copilot CLI
+          shell: |
+            curl -fsSL https://gh.io/copilot-install | bash
+          args:
+            executable: /bin/bash
+          when: not copilot_cli_installed.stat.exists
+          become: no
+      tags: copilot_cli

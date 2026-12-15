@@ -1,0 +1,35 @@
+---
+#
+# This playbook installs Visual Studio Code.
+#
+- name: Install VSCode
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  vars:
+    arch_vscode: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'x64' }}"
+
+  tasks:
+    - name: Install vscode
+      block:
+        - name: Check if VSCode is already installed
+          stat:
+            path: "/usr/bin/code"
+          register: vscode_installed
+          become: no
+
+        - name: Download vscode
+          get_url:
+            url: "https://update.code.visualstudio.com/latest/linux-deb-{{ arch_vscode }}/stable"
+            dest: "/tmp/vscode.deb"
+            mode: '0644'
+          become: no
+          when: not vscode_installed.stat.exists
+
+        - name: Install vscode
+          apt:
+            deb: "/tmp/vscode.deb"
+            state: present
+          when: not vscode_installed.stat.exists
+      tags: vscode

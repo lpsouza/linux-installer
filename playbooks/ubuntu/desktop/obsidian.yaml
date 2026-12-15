@@ -1,0 +1,26 @@
+---
+#
+# This playbook installs Obsidian.
+#
+- name: Install Obsidian
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install Obsidian
+      block:
+        - name: Check if Obsidian is already installed
+          stat:
+            path: "/snap/bin/obsidian"
+          register: obsidian_installed
+          become: no
+
+        - name: Install Obsidian
+          snap:
+            name: obsidian
+            state: present
+            channel: latest/stable
+            classic: yes
+          when: not obsidian_installed.stat.exists
+      tags: obsidian

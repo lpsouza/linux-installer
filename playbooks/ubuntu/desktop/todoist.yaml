@@ -1,0 +1,29 @@
+---
+#
+# This playbook installs Todoist.
+#
+- name: Install Todoist
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install Todoist
+      block:
+        - name: Check if Todoist is already installed
+          stat:
+            path: "/snap/bin/todoist"
+          register: todoist_installed
+          become: no
+
+        - name: Install Todoist (snap)
+          snap:
+            name: todoist
+            state: present
+            channel: latest/stable
+          when: not todoist_installed.stat.exists
+
+        - name: Set Snap core experimental refresh-app-awareness
+          command: snap set core experimental.refresh-app-awareness=true
+          when: not todoist_installed.stat.exists
+      tags: todoist

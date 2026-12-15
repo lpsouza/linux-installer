@@ -44,32 +44,32 @@ Edit `inventory` to configure your target hosts and `ansible_user`.
 ### Install a specific application
 
 ```bash
-ansible-playbook playbooks/ubuntu/<playbook>.yaml --tags <tag>
+ansible-playbook playbooks/ubuntu/<category>/<app>.yaml
 ```
 
-### Install all applications from a playbook
+### Install all applications from a category
 
 ```bash
-ansible-playbook playbooks/ubuntu/<playbook>.yaml
+ansible-playbook playbooks/ubuntu/<category>/all.yaml
 ```
 
 ### Install multiple specific applications
 
 ```bash
-ansible-playbook playbooks/ubuntu/<playbook>.yaml --tags "tag1,tag2,tag3"
+ansible-playbook playbooks/ubuntu/<category>/all.yaml --tags "tag1,tag2,tag3"
 ```
 
 ### Examples
 
 ```bash
 # Install only Google Chrome (amd64)
-ansible-playbook playbooks/ubuntu/desktop.yaml --tags google_chrome
+ansible-playbook playbooks/ubuntu/desktop/google-chrome.yaml
 
 # Install VSCode and Obsidian (multi-arch)
-ansible-playbook playbooks/ubuntu/desktop.yaml --tags "vscode,obsidian"
+ansible-playbook playbooks/ubuntu/desktop/all.yaml --tags "vscode,obsidian"
 
 # Install all desktop applications
-ansible-playbook playbooks/ubuntu/desktop.yaml
+ansible-playbook playbooks/ubuntu/desktop/all.yaml
 ```
 
 ---
@@ -92,52 +92,52 @@ This playbook installs and configures the initial setup for any Ubuntu machine. 
 
 ### Desktop Applications
 
-**Playbook:** `playbooks/ubuntu/desktop.yaml`
+**Playbooks:** `playbooks/ubuntu/desktop/`
 
 | Application / Tool | Tag | Architecture | Description | Command |
 | :--- | :--- | :--- | :--- | :--- |
-| CascadiaCode NerdFonts | `cascadia_nerdfonts` | `amd64 / arm64` | Monospace Nerd Font with programming glyphs and ligatures | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags cascadia_nerdfonts` |
-| Google Chrome | `google_chrome` | `amd64 only` | Google Chrome web browser (stable 64-bit .deb) | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags google_chrome` |
-| VSCode | `vscode` | `amd64 / arm64` | Visual Studio Code editor (official Microsoft deb) | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags vscode` |
-| Kiro IDE (AWS) | `kiro` | `amd64 / arm64` | Kiro AI development environment | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags kiro` |
-| Kiro Crew | `kiro_crew` | `amd64 / arm64` | Persistent AI agent workspace desktop application | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags kiro_crew` |
-| Obsidian | `obsidian` | `amd64 / arm64` | Markdown knowledge base and note-taking app (Snap) | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags obsidian` |
-| Insync | `insync` | `amd64 only` | Google Drive and OneDrive sync client | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags insync` |
-| 1Password Desktop | `onepassword` | `amd64 / arm64` | 1Password desktop GUI application | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags onepassword` |
-| LNXlink | `lnxlink` | `amd64 / arm64` | Linux-to-Home Assistant MQTT bridge | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags lnxlink` |
-| WezTerm | `wezterm` | `amd64 / arm64` | GPU-accelerated terminal emulator and multiplexer | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags wezterm` |
-| Todoist | `todoist` | `amd64 / arm64` | Task manager and to-do list (Snap) | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags todoist` |
-| Remmina | `remmina` | `amd64 / arm64` | Remote desktop client (RDP, VNC, SSH) | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags remmina` |
-| Flameshot | `flameshot` | `amd64 / arm64` | Screen capture and annotation tool | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags flameshot` |
-| Antigravity Desktop (2.0) | `antigravity` | `amd64 / arm64` | Google Antigravity 2.0 desktop application | `ansible-playbook playbooks/ubuntu/desktop.yaml --tags antigravity` |
+| CascadiaCode NerdFonts | `cascadia_nerdfonts` | `amd64 / arm64` | Monospace Nerd Font with programming glyphs and ligatures | `ansible-playbook playbooks/ubuntu/desktop/cascadia-nerdfonts.yaml` |
+| Google Chrome | `google_chrome` | `amd64 only` | Google Chrome web browser (stable 64-bit .deb) | `ansible-playbook playbooks/ubuntu/desktop/google-chrome.yaml` |
+| VSCode | `vscode` | `amd64 / arm64` | Visual Studio Code editor (official Microsoft deb) | `ansible-playbook playbooks/ubuntu/desktop/vscode.yaml` |
+| Kiro IDE (AWS) | `kiro` | `amd64 / arm64` | Kiro AI development environment | `ansible-playbook playbooks/ubuntu/desktop/kiro.yaml` |
+| Kiro Crew | `kiro_crew` | `amd64 / arm64` | Persistent AI agent workspace desktop application | `ansible-playbook playbooks/ubuntu/desktop/kiro-crew.yaml` |
+| Obsidian | `obsidian` | `amd64 / arm64` | Markdown knowledge base and note-taking app (Snap) | `ansible-playbook playbooks/ubuntu/desktop/obsidian.yaml` |
+| Insync | `insync` | `amd64 only` | Google Drive and OneDrive sync client | `ansible-playbook playbooks/ubuntu/desktop/insync.yaml` |
+| 1Password Desktop | `onepassword` | `amd64 / arm64` | 1Password desktop GUI application | `ansible-playbook playbooks/ubuntu/desktop/onepassword.yaml` |
+| LNXlink | `lnxlink` | `amd64 / arm64` | Linux-to-Home Assistant MQTT bridge | `ansible-playbook playbooks/ubuntu/desktop/lnxlink.yaml` |
+| WezTerm | `wezterm` | `amd64 / arm64` | GPU-accelerated terminal emulator and multiplexer | `ansible-playbook playbooks/ubuntu/desktop/wezterm.yaml` |
+| Todoist | `todoist` | `amd64 / arm64` | Task manager and to-do list (Snap) | `ansible-playbook playbooks/ubuntu/desktop/todoist.yaml` |
+| Remmina | `remmina` | `amd64 / arm64` | Remote desktop client (RDP, VNC, SSH) | `ansible-playbook playbooks/ubuntu/desktop/remmina.yaml` |
+| Flameshot | `flameshot` | `amd64 / arm64` | Screen capture and annotation tool | `ansible-playbook playbooks/ubuntu/desktop/flameshot.yaml` |
+| Antigravity Desktop (2.0) | `antigravity` | `amd64 / arm64` | Google Antigravity 2.0 desktop application | `ansible-playbook playbooks/ubuntu/desktop/antigravity.yaml` |
 
-**Install all:** `ansible-playbook playbooks/ubuntu/desktop.yaml`
+**Install all:** `ansible-playbook playbooks/ubuntu/desktop/all.yaml`
 
 ---
 
 ### CLI Applications
 
-**Playbook:** `playbooks/ubuntu/cli.yaml`
+**Playbooks:** `playbooks/ubuntu/cli/`
 
 | Application / Tool | Tag | Architecture | Description | Command |
 | :--- | :--- | :--- | :--- | :--- |
-| Node Version Manager (NVM) | `nvm` | `amd64 / arm64` | Node version manager with latest Node.js LTS | `ansible-playbook playbooks/ubuntu/cli.yaml --tags nvm` |
-| uv | `uv` | `amd64 / arm64` | Fast Python package and project manager | `ansible-playbook playbooks/ubuntu/cli.yaml --tags uv` |
-| GitHub CLI | `github_cli` | `amd64 / arm64` | Official GitHub command-line tool (`gh`) | `ansible-playbook playbooks/ubuntu/cli.yaml --tags github_cli` |
-| GitHub Copilot CLI | `copilot_cli` | `amd64 / arm64` | GitHub Copilot command-line interface | `ansible-playbook playbooks/ubuntu/cli.yaml --tags copilot_cli` |
-| Kiro CLI | `kiro_cli` | `amd64 / arm64` | Kiro AI developer CLI tool | `ansible-playbook playbooks/ubuntu/cli.yaml --tags kiro_cli` |
-| Kiro Crew CLI | `kiro_crew_cli` | `amd64 / arm64` | Persistent AI agent workspace CLI tool (`kirocrew`) | `ansible-playbook playbooks/ubuntu/cli.yaml --tags kiro_crew_cli` |
-| OpenCode CLI | `opencode_cli` | `amd64 / arm64` | OpenCode AI coding agent CLI | `ansible-playbook playbooks/ubuntu/cli.yaml --tags opencode_cli` |
-| GitHub Spec-Kit | `speckit` | `amd64 / arm64` | Specification-driven development toolkit (`specify`) | `ansible-playbook playbooks/ubuntu/cli.yaml --tags speckit` |
-| Dev Container CLI | `devcontainer_cli` | `amd64 / arm64` | Development Containers reference CLI tool | `ansible-playbook playbooks/ubuntu/cli.yaml --tags devcontainer_cli` |
-| 1Password CLI | `onepassword_cli` | `amd64 / arm64` | Official 1Password command-line tool (`op`) | `ansible-playbook playbooks/ubuntu/cli.yaml --tags onepassword_cli` |
-| Antigravity CLI | `antigravity_cli` | `amd64 / arm64` | Google Antigravity CLI tool (`agy`) | `ansible-playbook playbooks/ubuntu/cli.yaml --tags antigravity_cli` |
-| Antigravity Remote Control Daemon | `antigravity_remote` | `amd64 / arm64` | Remote control systemd user daemon for AGY | `ansible-playbook playbooks/ubuntu/cli.yaml --tags antigravity_remote` |
-| Go | `go` | `amd64 / arm64` | The Go programming language compiler & toolchain | `ansible-playbook playbooks/ubuntu/cli.yaml --tags go` |
-| K9s | `k9s` | `amd64 / arm64` | Terminal-based UI for Kubernetes clusters | `ansible-playbook playbooks/ubuntu/cli.yaml --tags k9s` |
-| Glow | `glow` | `amd64 / arm64` | Terminal markdown renderer from Charm | `ansible-playbook playbooks/ubuntu/cli.yaml --tags glow` |
+| Node Version Manager (NVM) | `nvm` | `amd64 / arm64` | Node version manager with latest Node.js LTS | `ansible-playbook playbooks/ubuntu/cli/nvm.yaml` |
+| uv | `uv` | `amd64 / arm64` | Fast Python package and project manager | `ansible-playbook playbooks/ubuntu/cli/uv.yaml` |
+| GitHub CLI | `github_cli` | `amd64 / arm64` | Official GitHub command-line tool (`gh`) | `ansible-playbook playbooks/ubuntu/cli/github-cli.yaml` |
+| GitHub Copilot CLI | `copilot_cli` | `amd64 / arm64` | GitHub Copilot command-line interface | `ansible-playbook playbooks/ubuntu/cli/copilot-cli.yaml` |
+| Kiro CLI | `kiro_cli` | `amd64 / arm64` | Kiro AI developer CLI tool | `ansible-playbook playbooks/ubuntu/cli/kiro-cli.yaml` |
+| Kiro Crew CLI | `kiro_crew_cli` | `amd64 / arm64` | Persistent AI agent workspace CLI tool (`kirocrew`) | `ansible-playbook playbooks/ubuntu/cli/kiro-crew-cli.yaml` |
+| OpenCode CLI | `opencode_cli` | `amd64 / arm64` | OpenCode AI coding agent CLI | `ansible-playbook playbooks/ubuntu/cli/opencode-cli.yaml` |
+| GitHub Spec-Kit | `speckit` | `amd64 / arm64` | Specification-driven development toolkit (`specify`) | `ansible-playbook playbooks/ubuntu/cli/speckit.yaml` |
+| Dev Container CLI | `devcontainer_cli` | `amd64 / arm64` | Development Containers reference CLI tool | `ansible-playbook playbooks/ubuntu/cli/devcontainer-cli.yaml` |
+| 1Password CLI | `onepassword_cli` | `amd64 / arm64` | Official 1Password command-line tool (`op`) | `ansible-playbook playbooks/ubuntu/cli/onepassword-cli.yaml` |
+| Antigravity CLI | `antigravity_cli` | `amd64 / arm64` | Google Antigravity CLI tool (`agy`) | `ansible-playbook playbooks/ubuntu/cli/antigravity-cli.yaml` |
+| Antigravity Remote Control Daemon | `antigravity_remote` | `amd64 / arm64` | Remote control systemd user daemon for AGY | `ansible-playbook playbooks/ubuntu/cli/antigravity-remote.yaml` |
+| Go | `go` | `amd64 / arm64` | The Go programming language compiler & toolchain | `ansible-playbook playbooks/ubuntu/cli/go.yaml` |
+| K9s | `k9s` | `amd64 / arm64` | Terminal-based UI for Kubernetes clusters | `ansible-playbook playbooks/ubuntu/cli/k9s.yaml` |
+| Glow | `glow` | `amd64 / arm64` | Terminal markdown renderer from Charm | `ansible-playbook playbooks/ubuntu/cli/glow.yaml` |
 
-**Install all:** `ansible-playbook playbooks/ubuntu/cli.yaml`
+**Install all:** `ansible-playbook playbooks/ubuntu/cli/all.yaml`
 
 ---
 
