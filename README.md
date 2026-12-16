@@ -157,6 +157,7 @@ This playbook installs and configures the initial setup for any Ubuntu machine. 
 | Google Cloud CLI | `gcloud_cli` | `amd64 / arm64` | Official Google Cloud SDK & CLI (`gcloud`) | `ansible-playbook playbooks/ubuntu/devops/gcloud-cli.yaml` |
 | eksctl | `eksctl` | `amd64 / arm64` | Official CLI for Amazon EKS | `ansible-playbook playbooks/ubuntu/devops/eksctl.yaml` |
 | Infracost | `infracost` | `amd64 / arm64` | Cloud cost estimates for Terraform | `ansible-playbook playbooks/ubuntu/devops/infracost.yaml` |
+| Trivy | `trivy` | `amd64 / arm64` | Vulnerability and misconfiguration scanner from Aqua Security | `ansible-playbook playbooks/ubuntu/devops/trivy.yaml` |
 
 **Install all:** `ansible-playbook playbooks/ubuntu/devops/all.yaml`
 

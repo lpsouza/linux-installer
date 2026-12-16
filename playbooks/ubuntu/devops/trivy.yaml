@@ -1,0 +1,21 @@
+---
+#
+# This playbook installs Trivy vulnerability scanner.
+#
+- name: Install Trivy
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  tasks:
+    - name: Install Trivy
+      include_tasks: ../_tasks/apt-repo.yaml
+      vars:
+        app_name: "Trivy"
+        app_binary: "/usr/bin/trivy"
+        gpg_key_url: "https://aquasecurity.github.io/trivy-repo/deb/public.key"
+        gpg_keyring_path: "/etc/apt/keyrings/trivy.gpg"
+        apt_repo: "deb [signed-by=/etc/apt/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main"
+        repo_filename: "trivy"
+        package_name: "trivy"
+      tags: trivy

@@ -9,3 +9,4 @@
 - import_playbook: gcloud-cli.yaml
 - import_playbook: eksctl.yaml
 - import_playbook: infracost.yaml
+- import_playbook: trivy.yaml
