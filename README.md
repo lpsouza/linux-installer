@@ -9,7 +9,7 @@ This repo contains the playbooks to install and configure my linux environments.
 This repository natively supports both **x86_64 (amd64)** and **aarch64 (arm64)** architectures on Ubuntu (24.04 / 26.04 LTS):
 
 * **amd64 (x86_64)**: Full support across all playbooks, CLI tools, DevOps tools, desktop apps, and custom hardware configurations.
-* **arm64 (aarch64)**: Full support for Initial Setup, Shell customizations, CLI tools, DevOps tools (Terraform, AWS CLI v2, Azure CLI, Google Cloud SDK, eksctl), and supported Desktop applications (VSCode, 1Password, WezTerm, Obsidian, Todoist, Remmina, Flameshot).
+* **arm64 (aarch64)**: Full support for Initial Setup, Shell customizations, CLI tools, DevOps tools (Terraform, AWS CLI v2, Azure CLI, Google Cloud SDK, eksctl, kubectl), and supported Desktop applications (VSCode, 1Password, WezTerm, Obsidian, Todoist, Remmina, Flameshot).
 * **Architecture Guards**: Proprietary software lacking upstream ARM64 Linux builds (such as Google Chrome and Insync) and x86-specific hardware virtualization playbooks are guarded with `when: ansible_architecture == 'x86_64'` to prevent failures on ARM hosts.
 
 ### Installing Ansible
@@ -156,6 +156,7 @@ This playbook installs and configures the initial setup for any Ubuntu machine. 
 | Azure CLI | `azure_cli` | `amd64 / arm64` | Official Microsoft Azure CLI (`az`) | `ansible-playbook playbooks/ubuntu/devops/azure-cli.yaml` |
 | Google Cloud CLI | `gcloud_cli` | `amd64 / arm64` | Official Google Cloud SDK & CLI (`gcloud`) | `ansible-playbook playbooks/ubuntu/devops/gcloud-cli.yaml` |
 | eksctl | `eksctl` | `amd64 / arm64` | Official CLI for Amazon EKS | `ansible-playbook playbooks/ubuntu/devops/eksctl.yaml` |
+| kubectl | `kubectl` | `amd64 / arm64` | Official Kubernetes command-line tool (stable v1.38 repository) | `ansible-playbook playbooks/ubuntu/devops/kubectl.yaml` |
 | Infracost | `infracost` | `amd64 / arm64` | Cloud cost estimates for Terraform | `ansible-playbook playbooks/ubuntu/devops/infracost.yaml` |
 | Trivy | `trivy` | `amd64 / arm64` | Vulnerability and misconfiguration scanner from Aqua Security | `ansible-playbook playbooks/ubuntu/devops/trivy.yaml` |
 
