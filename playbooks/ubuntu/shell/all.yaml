@@ -5,3 +5,4 @@
 - import_playbook: zsh.yaml
 - import_playbook: oh-my-zsh.yaml
 - import_playbook: starship.yaml
+- import_playbook: thefuck.yaml

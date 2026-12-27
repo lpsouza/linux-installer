@@ -1,0 +1,37 @@
+---
+#
+# This playbook installs and configures The Fuck (command-line error corrector).
+#
+- name: Install and configure The Fuck
+  hosts: linux
+  gather_facts: true
+  become: true
+
+  tasks:
+    - name: Install and configure The Fuck
+      block:
+        - name: Install thefuck package
+          ansible.builtin.apt:
+            name: thefuck
+            state: present
+            update_cache: true
+
+        - name: Check existing shell rc files
+          ansible.builtin.stat:
+            path: "{{ item }}"
+          loop:
+            - ~/.bashrc
+            - ~/.zshrc
+          register: shell_rc_files
+          become: false
+
+        - name: Configure thefuck alias in shell rc files
+          ansible.builtin.lineinfile:
+            path: "{{ item.item }}"
+            regexp: '^eval \$\(thefuck --alias\)'
+            line: 'eval $(thefuck --alias)'
+            state: present
+          loop: "{{ shell_rc_files.results }}"
+          when: item.stat.exists
+          become: false
+      tags: thefuck

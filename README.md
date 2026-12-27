@@ -172,6 +172,7 @@ This playbook installs and configures the initial setup for any Ubuntu machine. 
 | Z Shell (zsh) | `zsh` | `amd64 / arm64` | Zsh package configured as default user shell | `ansible-playbook playbooks/ubuntu/shell/zsh.yaml` |
 | Oh-My-Zsh | `ohmyzsh` | `amd64 / arm64` | Oh-My-Zsh framework with autosuggestions and syntax highlighting | `ansible-playbook playbooks/ubuntu/shell/oh-my-zsh.yaml` |
 | Starship prompt | `starship` | `amd64 / arm64` | Fast, customizable cross-shell prompt | `ansible-playbook playbooks/ubuntu/shell/starship.yaml` |
+| The Fuck | `thefuck` | `amd64 / arm64` | Command-line error corrector with Bash and Zsh alias configuration | `ansible-playbook playbooks/ubuntu/shell/thefuck.yaml` |
 
 **Install all:** `ansible-playbook playbooks/ubuntu/shell/all.yaml`
 
