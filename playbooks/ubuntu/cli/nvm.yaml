@@ -9,20 +9,43 @@
 
   tasks:
     - name: Install Node Version Manager (NVM)
+      tags: nvm, opencode_cli, devcontainer_cli
       block:
-        - name: Download and install NVM
-          shell: |
-            curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh | bash
+        - name: Check if NVM is already installed
+          ansible.builtin.stat:
+            path: "~/.nvm/nvm.sh"
+          register: nvm_installed
+          become: no
+
+        - name: Download NVM installer script
+          ansible.builtin.get_url:
+            url: https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.3/install.sh
+            dest: /tmp/nvm-install.sh
+            mode: '0755'
+          when: not nvm_installed.stat.exists
+          become: no
+
+        - name: Run NVM installer script
+          ansible.builtin.command: bash /tmp/nvm-install.sh
           args:
             creates: "~/.nvm/nvm.sh"
+          when: not nvm_installed.stat.exists
+          become: no
+
+        - name: Clean up NVM installer script
+          ansible.builtin.file:
+            path: /tmp/nvm-install.sh
+            state: absent
+          when: not nvm_installed.stat.exists
           become: no
 
         - name: Load NVM and install latest Node.js LTS
-          shell: |
+          ansible.builtin.shell: |
             export NVM_DIR="$HOME/.nvm"
             [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
             nvm install --lts
           args:
             executable: /bin/bash
+          register: nvm_lts_install
+          changed_when: "'is already installed' not in nvm_lts_install.stdout and 'is already installed' not in nvm_lts_install.stderr"
           become: no
-      tags: nvm, opencode_cli, devcontainer_cli

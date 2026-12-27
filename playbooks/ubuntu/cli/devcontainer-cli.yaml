@@ -2,7 +2,8 @@
 #
 # This playbook installs Dev Container CLI (requires NVM).
 #
-- import_playbook: nvm.yaml
+- name: Import NVM playbook
+  ansible.builtin.import_playbook: nvm.yaml
 
 - name: Install Dev Container CLI
   hosts: linux
@@ -11,9 +12,10 @@
 
   tasks:
     - name: Install Dev Container CLI
+      tags: devcontainer_cli
       block:
         - name: Check if Dev Container CLI is already installed
-          shell: |
+          ansible.builtin.shell: |
             export NVM_DIR="$HOME/.nvm"
             [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
             npm list -g @devcontainers/cli
@@ -25,12 +27,12 @@
           become: no
 
         - name: Install Dev Container CLI
-          shell: |
+          ansible.builtin.shell: |
             export NVM_DIR="$HOME/.nvm"
             [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
             npm install -g @devcontainers/cli
           args:
             executable: /bin/bash
+          changed_when: true
           when: devcontainer_cli_check.rc != 0
           become: no
-      tags: devcontainer_cli

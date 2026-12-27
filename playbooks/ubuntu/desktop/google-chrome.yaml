@@ -9,7 +9,7 @@
 
   tasks:
     - name: Install Google Chrome
-      include_tasks: ../_tasks/install-deb.yaml
+      ansible.builtin.include_tasks: ../_tasks/install-deb.yaml
       vars:
         app_name: "Google Chrome"
         app_binary: "/usr/bin/google-chrome"

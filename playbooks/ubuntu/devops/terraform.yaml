@@ -12,7 +12,7 @@
 
   tasks:
     - name: Install Terraform
-      include_tasks: ../_tasks/apt-repo.yaml
+      ansible.builtin.include_tasks: ../_tasks/apt-repo.yaml
       vars:
         app_name: "Terraform"
         app_binary: "/usr/bin/terraform"

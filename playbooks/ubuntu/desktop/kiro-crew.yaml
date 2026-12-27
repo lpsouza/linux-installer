@@ -12,7 +12,7 @@
 
   tasks:
     - name: Install Kiro Crew
-      include_tasks: ../_tasks/install-deb.yaml
+      ansible.builtin.include_tasks: ../_tasks/install-deb.yaml
       vars:
         app_name: "Kiro Crew"
         app_binary: "/usr/bin/kirocrew-desktop"

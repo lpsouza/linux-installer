@@ -9,6 +9,7 @@
 
   tasks:
     - name: Install and configure The Fuck
+      tags: thefuck
       block:
         - name: Install thefuck package
           ansible.builtin.apt:
@@ -34,4 +35,3 @@
           loop: "{{ shell_rc_files.results }}"
           when: item.stat.exists
           become: false
-      tags: thefuck

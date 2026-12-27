@@ -9,15 +9,15 @@
 
   tasks:
     - name: Install and set Z Shell (zsh) as default shell
+      tags: zsh
       block:
         - name: Install zsh
-          apt:
+          ansible.builtin.apt:
             name: zsh
             state: present
             update_cache: yes
 
         - name: Set zsh as default shell
-          user:
+          ansible.builtin.user:
             name: "{{ ansible_user }}"
             shell: /bin/zsh
-      tags: zsh

@@ -2,18 +2,47 @@
 #
 # This playbook installs all CLI applications.
 #
-- import_playbook: github-cli.yaml
-- import_playbook: copilot-cli.yaml
-- import_playbook: nvm.yaml
-- import_playbook: kiro-cli.yaml
-- import_playbook: kiro-crew-cli.yaml
-- import_playbook: opencode-cli.yaml
-- import_playbook: uv.yaml
-- import_playbook: speckit.yaml
-- import_playbook: devcontainer-cli.yaml
-- import_playbook: onepassword-cli.yaml
-- import_playbook: antigravity-cli.yaml
-- import_playbook: antigravity-remote.yaml
-- import_playbook: go.yaml
-- import_playbook: k9s.yaml
-- import_playbook: glow.yaml
+- name: Import GitHub CLI playbook
+  ansible.builtin.import_playbook: github-cli.yaml
+
+- name: Import GitHub Copilot CLI playbook
+  ansible.builtin.import_playbook: copilot-cli.yaml
+
+- name: Import NVM playbook
+  ansible.builtin.import_playbook: nvm.yaml
+
+- name: Import Kiro CLI playbook
+  ansible.builtin.import_playbook: kiro-cli.yaml
+
+- name: Import Kiro Crew CLI playbook
+  ansible.builtin.import_playbook: kiro-crew-cli.yaml
+
+- name: Import OpenCode CLI playbook
+  ansible.builtin.import_playbook: opencode-cli.yaml
+
+- name: Import uv playbook
+  ansible.builtin.import_playbook: uv.yaml
+
+- name: Import Spec-Kit playbook
+  ansible.builtin.import_playbook: speckit.yaml
+
+- name: Import Dev Container CLI playbook
+  ansible.builtin.import_playbook: devcontainer-cli.yaml
+
+- name: Import 1Password CLI playbook
+  ansible.builtin.import_playbook: onepassword-cli.yaml
+
+- name: Import Antigravity CLI playbook
+  ansible.builtin.import_playbook: antigravity-cli.yaml
+
+- name: Import Antigravity Remote playbook
+  ansible.builtin.import_playbook: antigravity-remote.yaml
+
+- name: Import Go playbook
+  ansible.builtin.import_playbook: go.yaml
+
+- name: Import K9s playbook
+  ansible.builtin.import_playbook: k9s.yaml
+
+- name: Import Glow playbook
+  ansible.builtin.import_playbook: glow.yaml

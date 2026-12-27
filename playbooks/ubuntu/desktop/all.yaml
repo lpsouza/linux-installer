@@ -2,17 +2,44 @@
 #
 # This playbook installs all desktop applications.
 #
-- import_playbook: cascadia-nerdfonts.yaml
-- import_playbook: google-chrome.yaml
-- import_playbook: vscode.yaml
-- import_playbook: kiro.yaml
-- import_playbook: kiro-crew.yaml
-- import_playbook: obsidian.yaml
-- import_playbook: insync.yaml
-- import_playbook: onepassword.yaml
-- import_playbook: lnxlink.yaml
-- import_playbook: wezterm.yaml
-- import_playbook: todoist.yaml
-- import_playbook: remmina.yaml
-- import_playbook: flameshot.yaml
-- import_playbook: antigravity.yaml
+- name: Import Cascadia Nerd Fonts playbook
+  ansible.builtin.import_playbook: cascadia-nerdfonts.yaml
+
+- name: Import Google Chrome playbook
+  ansible.builtin.import_playbook: google-chrome.yaml
+
+- name: Import VS Code playbook
+  ansible.builtin.import_playbook: vscode.yaml
+
+- name: Import Kiro playbook
+  ansible.builtin.import_playbook: kiro.yaml
+
+- name: Import Kiro Crew playbook
+  ansible.builtin.import_playbook: kiro-crew.yaml
+
+- name: Import Obsidian playbook
+  ansible.builtin.import_playbook: obsidian.yaml
+
+- name: Import Insync playbook
+  ansible.builtin.import_playbook: insync.yaml
+
+- name: Import 1Password playbook
+  ansible.builtin.import_playbook: onepassword.yaml
+
+- name: Import LNXlink playbook
+  ansible.builtin.import_playbook: lnxlink.yaml
+
+- name: Import WezTerm playbook
+  ansible.builtin.import_playbook: wezterm.yaml
+
+- name: Import Todoist playbook
+  ansible.builtin.import_playbook: todoist.yaml
+
+- name: Import Remmina playbook
+  ansible.builtin.import_playbook: remmina.yaml
+
+- name: Import Flameshot playbook
+  ansible.builtin.import_playbook: flameshot.yaml
+
+- name: Import Antigravity Desktop playbook
+  ansible.builtin.import_playbook: antigravity.yaml

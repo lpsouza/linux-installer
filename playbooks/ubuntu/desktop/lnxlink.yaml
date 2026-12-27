@@ -9,24 +9,25 @@
 
   tasks:
     - name: Install LNXlink
+      tags: lnxlink
       block:
         - name: Check if LNXlink is already installed
-          stat:
+          ansible.builtin.stat:
             path: "~/.local/bin/lnxlink"
           register: lnxlink_check
           become: no
 
         - name: Download LNXlink
-          get_url:
+          ansible.builtin.get_url:
             url: "https://raw.githubusercontent.com/bkbilly/lnxlink/master/install.sh"
             dest: "/tmp/install_lnxlink.sh"
             mode: '0755'
           when: not lnxlink_check.stat.exists
 
         - name: Install LNXlink
-          command: "bash /tmp/install_lnxlink.sh"
+          ansible.builtin.command: "bash /tmp/install_lnxlink.sh"
           args:
             chdir: "/tmp"
+            creates: "~/.local/bin/lnxlink"
           when: not lnxlink_check.stat.exists
           become: no
-      tags: lnxlink

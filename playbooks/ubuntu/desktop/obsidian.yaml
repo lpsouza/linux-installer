@@ -9,18 +9,18 @@
 
   tasks:
     - name: Install Obsidian
+      tags: obsidian
       block:
         - name: Check if Obsidian is already installed
-          stat:
+          ansible.builtin.stat:
             path: "/snap/bin/obsidian"
           register: obsidian_installed
           become: no
 
         - name: Install Obsidian
-          snap:
+          community.general.snap:
             name: obsidian
             state: present
             channel: latest/stable
             classic: yes
           when: not obsidian_installed.stat.exists
-      tags: obsidian

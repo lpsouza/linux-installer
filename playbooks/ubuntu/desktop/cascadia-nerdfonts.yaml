@@ -9,15 +9,16 @@
 
   tasks:
     - name: Install CascadiaCode NerdFonts
+      tags: cascadia_nerdfonts
       block:
         - name: Check if CascadiaCode NerdFonts is already installed
-          stat:
+          ansible.builtin.stat:
             path: "~/.fonts/CascadiaCode"
           register: caskaydia_cove_nerd_font
           become: no
 
         - name: Download CascadiaCode NerdFonts
-          get_url:
+          ansible.builtin.get_url:
             url: "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.0.2/CascadiaCode.zip"
             dest: "/tmp/CascadiaCode.zip"
             mode: '0644'
@@ -25,7 +26,7 @@
           become: no
 
         - name: Create local .fonts directory
-          file:
+          ansible.builtin.file:
             path: "~/.fonts/CascadiaCode"
             state: directory
             mode: '0755'
@@ -33,11 +34,10 @@
           become: no
 
         - name: Unzip CascadiaCode NerdFonts
-          unarchive:
+          ansible.builtin.unarchive:
             src: "/tmp/CascadiaCode.zip"
             dest: "~/.fonts/CascadiaCode"
             mode: '0644'
             remote_src: yes
           when: not caskaydia_cove_nerd_font.stat.exists
           become: no
-      tags: cascadia_nerdfonts

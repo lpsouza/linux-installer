@@ -16,15 +16,18 @@
 
   tasks:
     - name: Configure Gigabit Ethernet persistence
+      tags:
+        - force_gigabit
+        - gigabit
       block:
         - name: Ensure ethtool package is installed
-          apt:
+          ansible.builtin.apt:
             name: ethtool
             state: present
             update_cache: yes
 
         - name: Create systemd service for forcing Gigabit Ethernet
-          copy:
+          ansible.builtin.copy:
             dest: /etc/systemd/system/force-gigabit.service
             mode: '0644'
             content: |
@@ -42,20 +45,17 @@
               WantedBy=multi-user.target
 
         - name: Reload systemd daemon, enable and start force-gigabit service
-          systemd:
+          ansible.builtin.systemd:
             name: force-gigabit.service
             daemon_reload: yes
             enabled: yes
             state: started
 
         - name: Check interface speed and advertisement
-          command: "ethtool {{ network_interface }}"
+          ansible.builtin.command: "ethtool {{ network_interface }}"
           register: ethtool_status
           changed_when: false
 
         - name: Display ethtool status
-          debug:
+          ansible.builtin.debug:
             var: ethtool_status.stdout_lines
-      tags:
-        - force_gigabit
-        - gigabit

@@ -9,10 +9,10 @@
 
   tasks:
     - name: Install Github CLI
+      tags: github_cli
       block:
         - name: Install GitHub CLI
-          apt:
+          ansible.builtin.apt:
             name: gh
             state: present
             update_cache: yes
-      tags: github_cli

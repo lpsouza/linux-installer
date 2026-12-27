@@ -24,7 +24,7 @@
 
   tasks:
     - name: Assert x86_64 architecture for Intel/NVIDIA hybrid GPU setup
-      assert:
+      ansible.builtin.assert:
         that:
           - ansible_architecture == 'x86_64'
         fail_msg: "The GPU setup playbook is specifically designed for Intel x86_64 iGPU + NVIDIA dGPU architectures."
@@ -34,114 +34,132 @@
     # APT Repository Setup (NVIDIA Container Toolkit)
     #
     - name: Configure NVIDIA Container Toolkit APT repository
+      tags:
+        - docker_toolkit
       block:
         - name: Ensure keyrings directory exists
-          file:
+          ansible.builtin.file:
             path: /usr/share/keyrings
             state: directory
             mode: '0755'
 
-        - name: Add NVIDIA Container Toolkit GPG key
-          shell: |
-            curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
+        - name: Check if NVIDIA Container Toolkit GPG keyring exists
+          ansible.builtin.stat:
+            path: /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
+          register: nvidia_keyring
+
+        - name: Download NVIDIA Container Toolkit GPG key
+          ansible.builtin.get_url:
+            url: https://nvidia.github.io/libnvidia-container/gpgkey
+            dest: /tmp/nvidia-container-toolkit.gpg.key
+            mode: '0644'
+          when: not nvidia_keyring.stat.exists
+
+        - name: Dearmor NVIDIA Container Toolkit GPG key
+          ansible.builtin.command: gpg --batch --yes --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg /tmp/nvidia-container-toolkit.gpg.key
           args:
             creates: /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
+          when: not nvidia_keyring.stat.exists
+
+        - name: Clean up temporary NVIDIA Container Toolkit GPG key
+          ansible.builtin.file:
+            path: /tmp/nvidia-container-toolkit.gpg.key
+            state: absent
+          when: not nvidia_keyring.stat.exists
 
         - name: Configure NVIDIA Container Toolkit repository
-          copy:
+          ansible.builtin.copy:
             dest: /etc/apt/sources.list.d/nvidia-container-toolkit.list
             mode: '0644'
             content: |
               deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://nvidia.github.io/libnvidia-container/stable/deb/$(ARCH) /
-      tags:
-        - docker_toolkit
 
     #
     # Intel iGPU & VA-API Configuration
     #
     - name: Configure Intel UHD 630 iGPU and VA-API tools
+      tags:
+        - igpu
       block:
         - name: Install Intel VA-API and GPU monitoring tools
-          apt:
+          ansible.builtin.apt:
             name: "{{ intel_packages }}"
             state: present
             update_cache: yes
-          ignore_errors: true
+          failed_when: false
 
         - name: Add user to video and render groups
-          user:
+          ansible.builtin.user:
             name: "{{ ansible_user }}"
             groups:
               - video
               - render
             append: yes
-      tags:
-        - igpu
 
     #
     # NVIDIA Host Drivers & Power Management
     #
     - name: Configure NVIDIA Host Drivers
+      tags:
+        - nvidia_driver
       block:
         - name: Install NVIDIA proprietary drivers
-          apt:
+          ansible.builtin.apt:
             name: "{{ nvidia_packages }}"
             state: present
             update_cache: yes
 
         - name: Enable and start nvidia-persistenced service
-          systemd:
+          ansible.builtin.systemd:
             name: nvidia-persistenced
             state: started
             enabled: yes
-          ignore_errors: true
+          failed_when: false
 
         - name: Configure NVIDIA dynamic power management modprobe options
-          copy:
+          ansible.builtin.copy:
             dest: /etc/modprobe.d/nvidia-pm.conf
             mode: '0644'
             content: |
               # NVIDIA dynamic power management for mobile GPUs
               options nvidia NVreg_DynamicPowerManagement=0x02
-      tags:
-        - nvidia_driver
 
     #
     # NVIDIA Container Toolkit Installation & Runtime Setup (Docker / Ollama)
     #
     - name: Configure NVIDIA Container Toolkit for Docker
+      tags:
+        - docker_toolkit
       block:
         - name: Install nvidia-container-toolkit
-          apt:
+          ansible.builtin.apt:
             name: nvidia-container-toolkit
             state: present
             update_cache: yes
 
         - name: Configure Docker daemon runtime for NVIDIA
-          command: nvidia-ctk runtime configure --runtime=docker
+          ansible.builtin.command: nvidia-ctk runtime configure --runtime=docker
           register: nvidia_ctk_config
           changed_when: "'Successfully configured' in nvidia_ctk_config.stdout or nvidia_ctk_config.rc == 0"
 
         - name: Restart Docker service if active
-          systemd:
+          ansible.builtin.systemd:
             name: docker
             state: restarted
-          ignore_errors: true
-      tags:
-        - docker_toolkit
+          failed_when: false
 
     #
     # Verification
     #
     - name: Verify NVIDIA GPU driver and status
-      command: nvidia-smi
+      ansible.builtin.command: nvidia-smi
       register: nvidia_smi_output
       changed_when: false
       tags:
         - verify
 
     - name: Display nvidia-smi output
-      debug:
+      ansible.builtin.debug:
         var: nvidia_smi_output.stdout_lines
       tags:
         - verify

@@ -12,7 +12,7 @@
 
   tasks:
     - name: Install Azure CLI
-      include_tasks: ../_tasks/apt-repo.yaml
+      ansible.builtin.include_tasks: ../_tasks/apt-repo.yaml
       vars:
         app_name: "Azure CLI"
         app_binary: "/usr/bin/az"

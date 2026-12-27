@@ -9,7 +9,7 @@
 
   tasks:
     - name: Install Insync
-      include_tasks: ../_tasks/apt-repo.yaml
+      ansible.builtin.include_tasks: ../_tasks/apt-repo.yaml
       vars:
         app_name: "Insync"
         app_binary: "/usr/bin/insync"

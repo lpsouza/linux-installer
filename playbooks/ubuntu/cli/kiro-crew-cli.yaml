@@ -9,18 +9,32 @@
 
   tasks:
     - name: Install Kiro Crew CLI
+      tags: kiro_crew_cli
       block:
         - name: Check if Kiro Crew CLI is already installed
-          stat:
+          ansible.builtin.stat:
             path: "~/.local/bin/kirocrew"
           register: kiro_crew_cli_installed
           become: no
 
-        - name: Install Kiro Crew CLI
-          shell: |
-            curl -fsSL https://download.crew.kiro.dev/cli.sh | bash
-          args:
-            executable: /bin/bash
+        - name: Download Kiro Crew CLI installer script
+          ansible.builtin.get_url:
+            url: https://download.crew.kiro.dev/cli.sh
+            dest: /tmp/kiro-crew-cli-install.sh
+            mode: '0755'
           when: not kiro_crew_cli_installed.stat.exists
           become: no
-      tags: kiro_crew_cli
+
+        - name: Install Kiro Crew CLI
+          ansible.builtin.command: bash /tmp/kiro-crew-cli-install.sh
+          args:
+            creates: "~/.local/bin/kirocrew"
+          when: not kiro_crew_cli_installed.stat.exists
+          become: no
+
+        - name: Clean up Kiro Crew CLI installer script
+          ansible.builtin.file:
+            path: /tmp/kiro-crew-cli-install.sh
+            state: absent
+          when: not kiro_crew_cli_installed.stat.exists
+          become: no

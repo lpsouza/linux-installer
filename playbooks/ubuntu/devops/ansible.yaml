@@ -9,9 +9,10 @@
 
   tasks:
     - name: Install Ansible and dependencies
+      tags: ansible
       block:
         - name: Install Ansible packages
-          apt:
+          ansible.builtin.apt:
             name:
               - ansible
               - ansible-lint
@@ -23,7 +24,6 @@
             update_cache: yes
 
         - name: Install amazon.aws Ansible collection
-          command: ansible-galaxy collection install amazon.aws -p /usr/share/ansible/collections
+          ansible.builtin.command: ansible-galaxy collection install amazon.aws -p /usr/share/ansible/collections
           args:
             creates: /usr/share/ansible/collections/ansible_collections/amazon/aws
-      tags: ansible

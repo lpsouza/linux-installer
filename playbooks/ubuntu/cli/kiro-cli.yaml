@@ -9,18 +9,32 @@
 
   tasks:
     - name: Install Kiro CLI
+      tags: kiro_cli
       block:
         - name: Check if Kiro CLI is already installed
-          stat:
+          ansible.builtin.stat:
             path: "~/.local/bin/kiro-cli"
           register: kiro_cli_installed
           become: no
 
-        - name: Install Kiro CLI
-          shell: |
-            curl -fsSL https://cli.kiro.dev/install | bash
-          args:
-            executable: /bin/bash
+        - name: Download Kiro CLI installer script
+          ansible.builtin.get_url:
+            url: https://cli.kiro.dev/install
+            dest: /tmp/kiro-cli-install.sh
+            mode: '0755'
           when: not kiro_cli_installed.stat.exists
           become: no
-      tags: kiro_cli
+
+        - name: Install Kiro CLI
+          ansible.builtin.command: bash /tmp/kiro-cli-install.sh
+          args:
+            creates: "~/.local/bin/kiro-cli"
+          when: not kiro_cli_installed.stat.exists
+          become: no
+
+        - name: Clean up Kiro CLI installer script
+          ansible.builtin.file:
+            path: /tmp/kiro-cli-install.sh
+            state: absent
+          when: not kiro_cli_installed.stat.exists
+          become: no

@@ -9,7 +9,7 @@
 
   tasks:
     - name: Install WezTerm
-      include_tasks: ../_tasks/apt-repo.yaml
+      ansible.builtin.include_tasks: ../_tasks/apt-repo.yaml
       vars:
         app_name: "WezTerm"
         app_binary: "/usr/bin/wezterm"

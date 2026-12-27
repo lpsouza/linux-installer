@@ -9,17 +9,17 @@
 
   tasks:
     - name: Install flameshot
+      tags: flameshot
       block:
         - name: Check if Flameshot is already installed
-          stat:
+          ansible.builtin.stat:
             path: "/usr/bin/flameshot"
           register: flameshot_installed
           become: no
 
         - name: Install Flameshot
-          apt:
+          ansible.builtin.apt:
             name: flameshot
             state: present
             update_cache: true
           when: not flameshot_installed.stat.exists
-      tags: flameshot

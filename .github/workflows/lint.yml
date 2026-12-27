@@ -7,6 +7,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -23,14 +27,15 @@ jobs:
       - name: Install Ansible and ansible-lint
         run: |
           python -m pip install --upgrade pip
-          pip install ansible ansible-lint
+          pip install ansible-core ansible-lint
+          ansible-galaxy collection install community.general
 
       - name: Create temporary inventory for syntax check
         run: cp inventory.example inventory
 
       - name: Run ansible-playbook syntax-check
         run: |
-          find playbooks -name "*.yaml" ! -path "*/_tasks/*" -print0 | xargs -0 -n1 ansible-playbook --syntax-check
+          find playbooks -name "*.yaml" ! -path "*/_tasks/*" -print0 | xargs -0 ansible-playbook --syntax-check
 
       - name: Run ansible-lint
         run: ansible-lint playbooks/

@@ -9,9 +9,10 @@
 
   tasks:
     - name: Install uv (Python package installer)
+      tags: uv, speckit
       block:
         - name: Install required system packages for uv
-          apt:
+          ansible.builtin.apt:
             name:
               - curl
               - python3-pip
@@ -20,17 +21,16 @@
             update_cache: yes
 
         - name: Download uv installer script
-          get_url:
+          ansible.builtin.get_url:
             url: https://astral.sh/uv/install.sh
             dest: /tmp/uv-install.sh
             mode: '0755'
           become: no
 
         - name: Install uv
-          shell: |
+          ansible.builtin.shell: |
             /tmp/uv-install.sh
           args:
             creates: "~/.local/bin/uv"
             executable: /bin/bash
           become: no
-      tags: uv, speckit

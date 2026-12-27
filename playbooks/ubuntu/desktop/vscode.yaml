@@ -12,7 +12,7 @@
 
   tasks:
     - name: Install vscode
-      include_tasks: ../_tasks/install-deb.yaml
+      ansible.builtin.include_tasks: ../_tasks/install-deb.yaml
       vars:
         app_name: "VSCode"
         app_binary: "/usr/bin/code"

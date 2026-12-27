@@ -2,7 +2,14 @@
 #
 # This playbook installs all shell customizations.
 #
-- import_playbook: zsh.yaml
-- import_playbook: oh-my-zsh.yaml
-- import_playbook: starship.yaml
-- import_playbook: thefuck.yaml
+- name: Import Zsh playbook
+  ansible.builtin.import_playbook: zsh.yaml
+
+- name: Import Oh-My-Zsh playbook
+  ansible.builtin.import_playbook: oh-my-zsh.yaml
+
+- name: Import Starship playbook
+  ansible.builtin.import_playbook: starship.yaml
+
+- name: Import The Fuck playbook
+  ansible.builtin.import_playbook: thefuck.yaml

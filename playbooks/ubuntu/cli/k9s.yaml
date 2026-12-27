@@ -12,7 +12,7 @@
 
   tasks:
     - name: Install K9s
-      include_tasks: ../_tasks/install-deb.yaml
+      ansible.builtin.include_tasks: ../_tasks/install-deb.yaml
       vars:
         app_name: "K9s"
         app_binary: "/usr/bin/k9s"
