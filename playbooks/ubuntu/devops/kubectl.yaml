@@ -1,0 +1,25 @@
+---
+#
+# This playbook installs kubectl.
+#
+- name: Install kubectl
+  hosts: linux
+  gather_facts: yes
+  become: yes
+
+  vars:
+    arch_suffix: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}"
+    kubernetes_version: "v1.38"
+
+  tasks:
+    - name: Install kubectl
+      ansible.builtin.include_tasks: ../_tasks/apt-repo.yaml
+      vars:
+        app_name: "kubectl"
+        app_binary: "/usr/bin/kubectl"
+        gpg_key_url: "https://pkgs.k8s.io/core:/stable:/{{ kubernetes_version }}/deb/Release.key"
+        gpg_keyring_path: "/etc/apt/keyrings/kubernetes-apt-keyring.gpg"
+        apt_repo: "deb [arch={{ arch_suffix }} signed-by=/etc/apt/keyrings/kubernetes-apt-keyring.gpg] https://pkgs.k8s.io/core:/stable:/{{ kubernetes_version }}/deb/ /"
+        repo_filename: "kubernetes"
+        package_name: "kubectl"
+      tags: kubectl

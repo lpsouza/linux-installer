@@ -8,5 +8,6 @@
 - import_playbook: azure-cli.yaml
 - import_playbook: gcloud-cli.yaml
 - import_playbook: eksctl.yaml
+- import_playbook: kubectl.yaml
 - import_playbook: infracost.yaml
 - import_playbook: trivy.yaml
