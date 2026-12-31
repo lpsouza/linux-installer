@@ -9,18 +9,32 @@
 
   tasks:
     - name: Install GitHub Copilot CLI
+      tags: copilot_cli
       block:
         - name: Check if GitHub Copilot CLI is already installed
-          stat:
+          ansible.builtin.stat:
             path: "~/.local/bin/copilot"
           register: copilot_cli_installed
           become: no
 
-        - name: Install GitHub Copilot CLI
-          shell: |
-            curl -fsSL https://gh.io/copilot-install | bash
-          args:
-            executable: /bin/bash
+        - name: Download GitHub Copilot CLI installer script
+          ansible.builtin.get_url:
+            url: https://gh.io/copilot-install
+            dest: /tmp/copilot-install.sh
+            mode: '0755'
           when: not copilot_cli_installed.stat.exists
           become: no
-      tags: copilot_cli
+
+        - name: Install GitHub Copilot CLI
+          ansible.builtin.command: bash /tmp/copilot-install.sh
+          args:
+            creates: "~/.local/bin/copilot"
+          when: not copilot_cli_installed.stat.exists
+          become: no
+
+        - name: Clean up GitHub Copilot CLI installer script
+          ansible.builtin.file:
+            path: /tmp/copilot-install.sh
+            state: absent
+          when: not copilot_cli_installed.stat.exists
+          become: no

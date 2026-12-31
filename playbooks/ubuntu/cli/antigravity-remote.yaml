@@ -9,25 +9,39 @@
 
   tasks:
     - name: Configure Antigravity Remote Control Daemon
+      tags: antigravity_remote
       block:
         - name: Check if Antigravity Remote Control service is already configured
-          stat:
+          ansible.builtin.stat:
             path: "~/.config/systemd/user/agy-remote-control.service"
           register: antigravity_daemon_installed
           become: no
 
         - name: Enable linger for user
-          command: "loginctl enable-linger {{ ansible_user | default(ansible_user_id) }}"
+          ansible.builtin.command: "loginctl enable-linger {{ ansible_user | default(ansible_user_id) }}"
           changed_when: false
           become: yes
 
+        - name: Download Antigravity Remote Control Daemon installer script
+          ansible.builtin.get_url:
+            url: https://antigravity.google/cli/agy-daemon.sh
+            dest: /tmp/agy-daemon.sh
+            mode: '0755'
+          when: not antigravity_daemon_installed.stat.exists
+          become: no
+
         - name: Install and configure Antigravity Remote Control Daemon
-          shell: |
-            curl -fsSL https://antigravity.google/cli/agy-daemon.sh | bash -s -- install --no-prompt
+          ansible.builtin.command: bash /tmp/agy-daemon.sh install --no-prompt
           environment:
             XDG_RUNTIME_DIR: "/run/user/{{ ansible_user_uid | default('1000') }}"
           args:
-            executable: /bin/bash
+            creates: "~/.config/systemd/user/agy-remote-control.service"
           when: not antigravity_daemon_installed.stat.exists
           become: no
-      tags: antigravity_remote
+
+        - name: Clean up Antigravity Remote Control Daemon installer script
+          ansible.builtin.file:
+            path: /tmp/agy-daemon.sh
+            state: absent
+          when: not antigravity_daemon_installed.stat.exists
+          become: no

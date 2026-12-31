@@ -9,17 +9,17 @@
 
   tasks:
     - name: Install remmina
+      tags: remmina
       block:
         - name: Check if Remmina is already installed
-          stat:
+          ansible.builtin.stat:
             path: "/usr/bin/remmina"
           register: remmina_installed
           become: no
 
         - name: Install Remmina
-          apt:
+          ansible.builtin.apt:
             name: remmina
             state: present
             update_cache: true
           when: not remmina_installed.stat.exists
-      tags: remmina

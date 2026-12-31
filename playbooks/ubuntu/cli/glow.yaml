@@ -9,7 +9,7 @@
 
   tasks:
     - name: Install Glow
-      include_tasks: ../_tasks/apt-repo.yaml
+      ansible.builtin.include_tasks: ../_tasks/apt-repo.yaml
       vars:
         app_name: "Glow"
         app_binary: "/usr/bin/glow"

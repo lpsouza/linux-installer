@@ -13,29 +13,31 @@
 
   tasks:
     - name: Install Antigravity Desktop (2.0)
+      when: ansible_architecture in ['x86_64', 'aarch64']
+      tags: antigravity
       block:
         - name: Check if Antigravity Desktop is already installed
-          stat:
+          ansible.builtin.stat:
             path: "/usr/local/bin/antigravity"
           register: antigravity_desktop_installed
           become: no
 
         - name: Create Antigravity installation directory
-          file:
+          ansible.builtin.file:
             path: "/opt/antigravity"
             state: directory
             mode: "0755"
           when: not antigravity_desktop_installed.stat.exists
 
         - name: Download Antigravity Desktop archive
-          get_url:
+          ansible.builtin.get_url:
             url: "https://storage.googleapis.com/antigravity-public/antigravity-hub/{{ antigravity_desktop_version }}/{{ arch_antigravity }}/Antigravity.tar.gz"
             dest: "/tmp/antigravity-desktop.tar.gz"
             mode: "0644"
           when: not antigravity_desktop_installed.stat.exists
 
         - name: Extract Antigravity Desktop
-          unarchive:
+          ansible.builtin.unarchive:
             src: "/tmp/antigravity-desktop.tar.gz"
             dest: "/opt/antigravity"
             remote_src: yes
@@ -43,7 +45,7 @@
           when: not antigravity_desktop_installed.stat.exists
 
         - name: Extract Antigravity Desktop icon
-          command:
+          ansible.builtin.command:
             argv:
               - python3
               - -c
@@ -62,14 +64,14 @@
           when: not antigravity_desktop_installed.stat.exists
 
         - name: Create symlink in /usr/local/bin
-          file:
+          ansible.builtin.file:
             src: "/opt/antigravity/antigravity"
             dest: "/usr/local/bin/antigravity"
             state: link
           when: not antigravity_desktop_installed.stat.exists
 
         - name: Create desktop launcher shortcut
-          copy:
+          ansible.builtin.copy:
             dest: "/usr/share/applications/antigravity.desktop"
             mode: "0644"
             content: |
@@ -85,22 +87,20 @@
           when: not antigravity_desktop_installed.stat.exists
 
         - name: Clean up Antigravity archive
-          file:
+          ansible.builtin.file:
             path: "/tmp/antigravity-desktop.tar.gz"
             state: absent
           when: not antigravity_desktop_installed.stat.exists
 
         - name: Check if Chrome sandbox helper exists
-          stat:
+          ansible.builtin.stat:
             path: "/opt/antigravity/chrome-sandbox"
           register: antigravity_sandbox
 
         - name: Configure SUID permissions on Chrome sandbox helper
-          file:
+          ansible.builtin.file:
             path: "/opt/antigravity/chrome-sandbox"
             owner: root
             group: root
             mode: "4755"
           when: antigravity_sandbox.stat.exists
-      when: ansible_architecture in ['x86_64', 'aarch64']
-      tags: antigravity

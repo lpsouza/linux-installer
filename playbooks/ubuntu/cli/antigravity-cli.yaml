@@ -9,18 +9,32 @@
 
   tasks:
     - name: Install Antigravity CLI
+      tags: antigravity_cli
       block:
         - name: Check if Antigravity CLI is already installed
-          stat:
+          ansible.builtin.stat:
             path: "~/.local/bin/agy"
           register: antigravity_cli_installed
           become: no
 
-        - name: Install Antigravity CLI
-          shell: |
-            curl -fsSL https://antigravity.google/cli/install.sh | bash
-          args:
-            executable: /bin/bash
+        - name: Download Antigravity CLI installer script
+          ansible.builtin.get_url:
+            url: https://antigravity.google/cli/install.sh
+            dest: /tmp/antigravity-cli-install.sh
+            mode: '0755'
           when: not antigravity_cli_installed.stat.exists
           become: no
-      tags: antigravity_cli
+
+        - name: Install Antigravity CLI
+          ansible.builtin.command: bash /tmp/antigravity-cli-install.sh
+          args:
+            creates: "~/.local/bin/agy"
+          when: not antigravity_cli_installed.stat.exists
+          become: no
+
+        - name: Clean up Antigravity CLI installer script
+          ansible.builtin.file:
+            path: /tmp/antigravity-cli-install.sh
+            state: absent
+          when: not antigravity_cli_installed.stat.exists
+          become: no

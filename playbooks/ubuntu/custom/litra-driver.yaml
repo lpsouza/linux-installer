@@ -24,21 +24,24 @@
 
   tasks:
     - name: Install Logitech Litra driver and udev rules
+      tags:
+        - litra_driver
+        - litra
       block:
         - name: Install required system packages for litra-driver
-          apt:
+          ansible.builtin.apt:
             name: "{{ litra_system_packages }}"
             state: present
             update_cache: yes
 
         - name: Ensure udev rules directory exists
-          file:
+          ansible.builtin.file:
             path: /etc/udev/rules.d
             state: directory
             mode: '0755'
 
         - name: Configure udev rules for Logitech Litra devices
-          copy:
+          ansible.builtin.copy:
             dest: "{{ litra_driver_udev_path }}"
             mode: '0644'
             content: |
@@ -46,17 +49,10 @@
               SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c900", MODE="0666", TAG+="uaccess"
               # Logitech Litra Beam
               SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c901", MODE="0666", TAG+="uaccess"
-          register: litra_udev_rules
-
-        - name: Reload and trigger udev rules
-          shell: |
-            udevadm control --reload-rules
-            udevadm trigger
-          when: litra_udev_rules.changed
-          failed_when: false
+          notify: Reload and trigger udev rules
 
         - name: Install litra-driver in isolated virtual environment
-          pip:
+          ansible.builtin.pip:
             name: "{{ litra_driver_package }}"
             state: present
             virtualenv: "{{ litra_driver_venv }}"
@@ -64,21 +60,21 @@
             virtualenv_site_packages: yes
 
         - name: Create symlink for lc CLI
-          file:
+          ansible.builtin.file:
             src: "{{ litra_driver_venv }}/bin/lc"
             dest: /usr/local/bin/lc
             state: link
             force: yes
 
         - name: Create symlink for lcui UI
-          file:
+          ansible.builtin.file:
             src: "{{ litra_driver_venv }}/bin/lcui"
             dest: /usr/local/bin/lcui
             state: link
             force: yes
 
         - name: Create desktop application shortcut for lcui
-          copy:
+          ansible.builtin.copy:
             dest: /usr/share/applications/lcui.desktop
             mode: '0644'
             content: |
@@ -90,6 +86,11 @@
               Terminal=false
               Type=Application
               Categories=Utility;Settings;HardwareSettings;
-      tags:
-        - litra_driver
-        - litra
+
+  handlers:
+    - name: Reload and trigger udev rules
+      ansible.builtin.shell: |
+        udevadm control --reload-rules
+        udevadm trigger
+      changed_when: true
+      failed_when: false

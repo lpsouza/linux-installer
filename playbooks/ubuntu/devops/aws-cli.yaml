@@ -12,43 +12,45 @@
 
   tasks:
     - name: Install AWS CLI v2
+      tags: aws_cli
       block:
         - name: Check if AWS CLI is already installed
-          stat:
+          ansible.builtin.stat:
             path: "/usr/local/bin/aws"
           register: aws_cli_installed
           become: no
 
         - name: Download AWS CLI v2 archive
-          get_url:
+          ansible.builtin.get_url:
             url: "https://awscli.amazonaws.com/awscli-exe-linux-{{ ansible_architecture }}.zip"
             dest: "/tmp/awscliv2.zip"
             mode: '0644'
           when: not aws_cli_installed.stat.exists
 
         - name: Extract AWS CLI v2 archive
-          unarchive:
+          ansible.builtin.unarchive:
             src: "/tmp/awscliv2.zip"
             dest: "/tmp"
             remote_src: yes
           when: not aws_cli_installed.stat.exists
 
         - name: Run AWS CLI v2 installer
-          command: /tmp/aws/install
+          ansible.builtin.command: /tmp/aws/install
+          args:
+            creates: /usr/local/bin/aws
           when: not aws_cli_installed.stat.exists
 
         - name: Clean up AWS CLI v2 temporary files
-          file:
+          ansible.builtin.file:
             path: "{{ item }}"
             state: absent
           loop:
             - /tmp/awscliv2.zip
             - /tmp/aws
           when: not aws_cli_installed.stat.exists
-      tags: aws_cli
 
     - name: Install AWS Session Manager Plugin
-      include_tasks: ../_tasks/install-deb.yaml
+      ansible.builtin.include_tasks: ../_tasks/install-deb.yaml
       vars:
         app_name: "AWS Session Manager Plugin"
         app_binary: "/usr/local/bin/session-manager-plugin"

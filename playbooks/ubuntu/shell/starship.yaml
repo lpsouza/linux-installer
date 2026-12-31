@@ -9,16 +9,29 @@
 
   tasks:
     - name: Install and configure Starship prompt
+      tags: starship
       block:
         - name: Check if Starship prompt is installed
-          stat:
+          ansible.builtin.stat:
             path: "/usr/local/bin/starship"
           register: starship_installed
           become: no
 
-        - name: Install Starship prompt
-          shell: sh -c "$(curl -fsSL https://starship.rs/install.sh) "  -- -y
-          args:
-            executable: /bin/zsh
+        - name: Download Starship installer script
+          ansible.builtin.get_url:
+            url: https://starship.rs/install.sh
+            dest: /tmp/starship-install.sh
+            mode: '0755'
           when: not starship_installed.stat.exists
-      tags: starship
+
+        - name: Install Starship prompt
+          ansible.builtin.command: sh /tmp/starship-install.sh -y
+          args:
+            creates: "/usr/local/bin/starship"
+          when: not starship_installed.stat.exists
+
+        - name: Clean up Starship installer script
+          ansible.builtin.file:
+            path: /tmp/starship-install.sh
+            state: absent
+          when: not starship_installed.stat.exists

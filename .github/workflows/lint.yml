@@ -7,16 +7,20 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   lint:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
@@ -30,7 +34,7 @@ jobs:
 
       - name: Run ansible-playbook syntax-check
         run: |
-          find playbooks -name "*.yaml" ! -path "*/_tasks/*" -print0 | xargs -0 -n1 ansible-playbook --syntax-check
+          find playbooks -name "*.yaml" ! -path "*/_tasks/*" -print0 | xargs -0 ansible-playbook --syntax-check
 
       - name: Run ansible-lint
         run: ansible-lint playbooks/

@@ -9,7 +9,7 @@
 
   tasks:
     - name: Install Kiro IDE
-      include_tasks: ../_tasks/install-deb.yaml
+      ansible.builtin.include_tasks: ../_tasks/install-deb.yaml
       vars:
         app_name: "Kiro IDE"
         app_binary: "/usr/bin/kiro"

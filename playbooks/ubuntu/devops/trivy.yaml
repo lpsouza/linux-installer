@@ -9,7 +9,7 @@
 
   tasks:
     - name: Install Trivy
-      include_tasks: ../_tasks/apt-repo.yaml
+      ansible.builtin.include_tasks: ../_tasks/apt-repo.yaml
       vars:
         app_name: "Trivy"
         app_binary: "/usr/bin/trivy"

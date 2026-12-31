@@ -2,12 +2,29 @@
 #
 # This playbook installs all DevOps tools.
 #
-- import_playbook: ansible.yaml
-- import_playbook: terraform.yaml
-- import_playbook: aws-cli.yaml
-- import_playbook: azure-cli.yaml
-- import_playbook: gcloud-cli.yaml
-- import_playbook: eksctl.yaml
-- import_playbook: kubectl.yaml
-- import_playbook: infracost.yaml
-- import_playbook: trivy.yaml
+- name: Import Ansible playbook
+  ansible.builtin.import_playbook: ansible.yaml
+
+- name: Import Terraform playbook
+  ansible.builtin.import_playbook: terraform.yaml
+
+- name: Import AWS CLI playbook
+  ansible.builtin.import_playbook: aws-cli.yaml
+
+- name: Import Azure CLI playbook
+  ansible.builtin.import_playbook: azure-cli.yaml
+
+- name: Import Google Cloud CLI playbook
+  ansible.builtin.import_playbook: gcloud-cli.yaml
+
+- name: Import eksctl playbook
+  ansible.builtin.import_playbook: eksctl.yaml
+
+- name: Import kubectl playbook
+  ansible.builtin.import_playbook: kubectl.yaml
+
+- name: Import Infracost playbook
+  ansible.builtin.import_playbook: infracost.yaml
+
+- name: Import Trivy playbook
+  ansible.builtin.import_playbook: trivy.yaml
