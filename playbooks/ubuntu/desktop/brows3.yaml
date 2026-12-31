@@ -1,0 +1,53 @@
+---
+#
+# This playbook installs Brows3 (S3 Desktop Client).
+#
+- name: Install Brows3
+  hosts: linux
+  gather_facts: true
+  become: true
+
+  vars:
+    arch_suffix: "{{ 'arm64' if ansible_architecture == 'aarch64' else 'amd64' }}"
+
+  tasks:
+    - name: Install Brows3
+      when: ansible_architecture in ['x86_64', 'aarch64']
+      tags: brows3
+      block:
+        - name: Check if Brows3 is already installed
+          ansible.builtin.stat:
+            path: "/usr/bin/brows3"
+          register: brows3_installed
+          become: false
+
+        - name: Fetch latest Brows3 release metadata from GitHub
+          ansible.builtin.uri:
+            url: "https://api.github.com/repos/rgcsekaraa/brows3/releases/latest"
+            return_content: true
+            headers:
+              Accept: "application/vnd.github+json"
+          register: brows3_release
+          become: false
+          when: not brows3_installed.stat.exists
+
+        - name: Resolve Brows3 .deb download URL
+          ansible.builtin.set_fact:
+            brows3_deb_url: >-
+              {{
+                (brows3_release.json.assets
+                 | selectattr('name', 'match', '^Brows3_.*_' ~ arch_suffix ~ '\\.deb$')
+                 | map(attribute='browser_download_url')
+                 | list
+                 | first)
+              }}
+          when: not brows3_installed.stat.exists
+
+        - name: Install Brows3 .deb package
+          ansible.builtin.include_tasks: ../_tasks/install-deb.yaml
+          vars:
+            app_name: "Brows3"
+            app_binary: "/usr/bin/brows3"
+            deb_url: "{{ brows3_deb_url }}"
+            deb_dest: "/tmp/brows3_{{ arch_suffix }}.deb"
+          when: not brows3_installed.stat.exists

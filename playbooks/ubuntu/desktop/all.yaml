@@ -16,3 +16,4 @@
 - import_playbook: remmina.yaml
 - import_playbook: flameshot.yaml
 - import_playbook: antigravity.yaml
+- import_playbook: brows3.yaml

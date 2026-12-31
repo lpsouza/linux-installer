@@ -113,6 +113,7 @@ This playbook installs and configures the initial setup for any Ubuntu machine. 
 | Remmina | `remmina` | `amd64 / arm64` | Remote desktop client (RDP, VNC, SSH) | `ansible-playbook playbooks/ubuntu/desktop/remmina.yaml` |
 | Flameshot | `flameshot` | `amd64 / arm64` | Screen capture and annotation tool | `ansible-playbook playbooks/ubuntu/desktop/flameshot.yaml` |
 | Antigravity Desktop (2.0) | `antigravity` | `amd64 / arm64` | Google Antigravity 2.0 desktop application | `ansible-playbook playbooks/ubuntu/desktop/antigravity.yaml` |
+| Brows3 | `brows3` | `amd64 / arm64` | Fast S3 browser and desktop client for AWS S3 and S3-compatible storage | `ansible-playbook playbooks/ubuntu/desktop/brows3.yaml` |
 
 **Install all:** `ansible-playbook playbooks/ubuntu/desktop/all.yaml`
 
